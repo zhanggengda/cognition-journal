@@ -1,10 +1,10 @@
 /* Cognition Journal PWA: only cache public reading assets. No credentials, notes or progress. */
 const PREFIX='cognition-journal-pwa-';
-const CACHE=PREFIX+'v1';
+const CACHE=PREFIX+'v2';
 const ROOT=new URL('./',self.location.href);
 const INDEX=new URL('index.html',ROOT).href;
 const ARTICLES=new URL('articles.json',ROOT).href;
-const ASSETS=['manifest.webmanifest','icons/app-192.png','icons/app-512.png'].map(p=>new URL(p,ROOT).href);
+const ASSETS=['manifest.webmanifest','icons/mark-32.png','icons/mark-96.png','icons/mark-192.png','icons/mark-512.png'].map(p=>new URL(p,ROOT).href);
 self.addEventListener('install',event=>{
  event.waitUntil((async()=>{const cache=await caches.open(CACHE);await cache.addAll([INDEX,...ASSETS]);try{await cache.add(ARTICLES)}catch{}await self.skipWaiting()})());
 });
