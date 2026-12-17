@@ -63,6 +63,17 @@ html.compact-reader .study-fab{bottom:calc(var(--dock-height) + env(safe-area-in
 .app-filter button{min-height:40px;border-radius:22px;padding:7px 15px}
 .app-filter button[aria-pressed=true]{background:var(--soft);color:var(--accent);border-color:var(--accent);font-weight:700}
 .app-search{width:100%;min-height:46px;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--ink);font:inherit;padding:10px 13px;box-sizing:border-box}
+.app-bookmark-search{margin:0 0 18px}
+.app-bookmark-search:focus-visible,.app-bookmark-group button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.app-bookmark-status:not(:empty){margin:0 0 12px;color:var(--muted);font-size:14px}
+.app-bookmark-group+.app-bookmark-group{margin-top:14px}
+.app-bookmark-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.app-bookmark-head h2{min-width:0;margin:0;font-size:clamp(16px,2.5vw,20px);line-height:1.45;overflow-wrap:anywhere}
+.app-bookmark-head span{color:var(--muted);font-size:13px;white-space:nowrap}
+.app-bookmark-group .app-entry{padding:7px 0}
+.app-bookmark-group .app-entry-main>button,.app-bookmark-group .study-mark{min-height:44px}
+.app-bookmark-group .study-mark{min-width:44px}
+
 .app-entry{padding:17px 0;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;min-width:0}
 .app-entry:last-child{border-bottom:0}.app-entry-main{flex:1;min-width:0;overflow-wrap:anywhere}
 .app-entry-main>button{border:0;padding:0;background:none;text-align:left;width:100%;font-size:17px;font-weight:720;line-height:1.6;color:var(--ink)}
@@ -505,7 +516,66 @@ function appPage(title,sub,tools=''){return '<div class="page-top"><div><div cla
 function renderAppArticles(){const q=appArticleSearch.trim().toLowerCase();const filtered=articles.filter(a=>(!q||[a.title,a.meta,a.body,a.id].join(' ').toLowerCase().includes(q))&&(appArticleFilter==='all'||(appArticleFilter==='read'?completed(a.id):!completed(a.id))));const main=$('main');main.innerHTML='<div class="app-page">'+appPage('文章书架','全部 '+articles.length+' 篇 · 已读 '+articles.filter(a=>completed(a.id)).length+' 篇','<button id="appArticleSync">↻ 同步</button>')+'<input class="app-search" id="appArticleSearch" type="search" placeholder="搜索文章标题、篇号或关键词" aria-label="搜索文章" value="'+esc(appArticleSearch)+'"><div class="app-filter">'+[['all','全部'],['unread','未读'],['read','已读']].map(([v,t])=>'<button data-app-filter="'+v+'" aria-pressed="'+(appArticleFilter===v)+'">'+t+'</button>').join('')+'</div><div class="card" id="appArticleRows"></div></div>';
  const rows=$('appArticleRows');rows.innerHTML=filtered.length?filtered.map(a=>'<div class="app-entry"><div class="app-entry-main"><div class="entry-meta">第 '+a.id+' 篇 · '+esc(a.date)+' · <span class="entry-status">'+(completed(a.id)?'已读':'未读')+'</span></div><button data-open="'+a.id+'">'+esc(a.title)+'</button><p class="entry-preview">'+esc(a.excerpt||'')+'</p></div>'+checkbox(a)+'</div>').join(''):appEmpty('articles','没有符合条件的文章','试试其他关键词，或切换阅读状态。');
  $('appArticleSearch').oninput=e=>{appArticleSearch=e.target.value;const pos=e.target.selectionStart;renderAppArticles();const input=$('appArticleSearch');input.focus();try{input.setSelectionRange(pos,pos)}catch{}};main.querySelectorAll('[data-app-filter]').forEach(b=>b.onclick=()=>{appArticleFilter=b.dataset.appFilter;renderAppArticles()});$('appArticleSync').onclick=()=>sync(true)}
-function renderAppBookmarks(){const main=$('main');main.innerHTML='<div class="app-page">'+appPage('我的书签','已收藏 '+studyMarks.length+' 个章节 · 跨文章快速回顾')+'<div class="card" id="appBookmarkRows"></div><p class="app-note">书签保存在当前浏览器，随阅读记录备份导出。</p></div>';const rows=$('appBookmarkRows');if(!studyMarks.length){rows.innerHTML=appEmpty('bookmarks','还没有收藏的章节','阅读文章时点击小节标题旁的书签图标，之后可在这里直接跳转。');return}for(const m of studyMarks){const row=document.createElement('div');row.className='app-entry';const a=articles.find(x=>x.id===m.article),content=document.createElement('div');content.className='app-entry-main';const meta=document.createElement('div');meta.className='entry-meta';meta.textContent='第 '+m.article+' 篇 · '+(a?.title||'文章尚未加载');const b=document.createElement('button');b.type='button';b.textContent=m.title;b.onclick=()=>jumpStudy(m.article,m.section,m.title);content.append(meta,b);row.append(content,makeStudyMark(m.article,m.section,m.title));rows.append(row)}}
+let appBookmarkQuery='';
+function renderAppBookmarkRows(){
+ const rows=$('appBookmarkRows'),count=$('appBookmarkStatus'),tokens=appBookmarkQuery.trim().normalize('NFKC').toLowerCase().split(/\s+/u).filter(Boolean);
+ rows.replaceChildren();
+ const byArticle=new Map(articles.map(a=>[a.id,a.title])),groups=new Map();
+ let matches=0;
+ for(const mark of studyMarks){
+  const title=byArticle.get(mark.article)||'文章尚未加载';
+  const fields=(mark.article+' 第'+mark.article+'篇 '+title+' '+mark.title).normalize('NFKC').toLowerCase();
+  if(!tokens.every(token=>fields.includes(token)))continue;
+  if(!groups.has(mark.article))groups.set(mark.article,{title,marks:[]});
+  groups.get(mark.article).marks.push(mark);
+  matches++;
+ }
+ count.textContent=tokens.length?'找到 '+matches+' 个章节':'';
+ if(!matches){
+  const card=document.createElement('div');card.className='card';
+  card.innerHTML=studyMarks.length?appEmpty('bookmarks','没找到匹配的书签','试试文章标题、篇号或章节里的关键词。'):appEmpty('bookmarks','还没有收藏的章节','阅读时点一下小节标题旁的书签，就能从这里回到原章节。');
+  rows.append(card);return;
+ }
+ const frag=document.createDocumentFragment();
+ for(const [article,group] of groups){
+  const card=document.createElement('section');card.className='card app-bookmark-group';
+  const header=document.createElement('header');header.className='app-bookmark-head';
+  const heading=document.createElement('h2');heading.textContent=group.title;heading.id='appBookmarkHeading-'+article;
+  card.setAttribute('aria-labelledby',heading.id);
+  const number=document.createElement('span');number.textContent='第 '+article+' 篇';
+  header.append(heading,number);card.append(header);
+  for(const mark of group.marks){
+   const row=document.createElement('div');row.className='app-entry';
+   const content=document.createElement('div');content.className='app-entry-main';
+   const jump=document.createElement('button');jump.type='button';jump.textContent=mark.title;
+   jump.onclick=()=>jumpStudy(mark.article,mark.section,mark.title);
+   content.append(jump);
+   const remove=makeStudyMark(mark.article,mark.section,mark.title);
+   remove.setAttribute('aria-label','取消收藏：'+mark.title);
+   row.append(content,remove);card.append(row);
+  }
+  frag.append(card);
+ }
+ rows.append(frag);
+}
+function renderAppBookmarks(){
+ const main=$('main'),old=$('appBookmarkSearch'),active=document.activeElement,
+   restoreSearch=old&&active===old,
+   removeIndex=Array.from(main.querySelectorAll('#appBookmarkRows .study-mark')).indexOf(active);
+ if(!studyMarks.length)appBookmarkQuery='';
+ main.innerHTML='<div class="app-page">'+appPage('我的书签','已收藏 '+studyMarks.length+' 个章节')+(studyMarks.length?'<input class="app-search app-bookmark-search" id="appBookmarkSearch" type="search" inputmode="search" maxlength="160" placeholder="搜索标题、篇号或章节" aria-label="搜索书签">':'')+'<div class="app-bookmark-status" id="appBookmarkStatus" role="status"></div><div id="appBookmarkRows"></div></div>';
+ const search=$('appBookmarkSearch');
+ if(search){
+  search.value=appBookmarkQuery;
+  search.addEventListener('input',()=>{appBookmarkQuery=search.value;renderAppBookmarkRows()});
+ }
+ renderAppBookmarkRows();
+ if(restoreSearch&&search)search.focus({preventScroll:true});
+ if(removeIndex>=0){
+  const buttons=main.querySelectorAll('#appBookmarkRows .study-mark');
+  (buttons[Math.min(removeIndex,buttons.length-1)]||search||appDock.querySelector('[data-app-tab="bookmarks"]'))?.focus({preventScroll:true});
+ }
+}
 function appSaveRead(){try{localStorage.setItem(MAIL_READ_KEY,JSON.stringify([...appMailRead].slice(-5000)))}catch{}cloudCapture();updateMailBadge()}
 function appDate(value){const d=new Date(value);return Number.isNaN(d.getTime())?'':d.toLocaleString('zh-CN',{year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'})}
 function appMailArticle(review){const a=articles.find(x=>x.id===String(review.article_id));const e=appEntries.find(x=>x.id===review.reflection_id);return a?.title||e?.article_title||('第 '+review.article_id+' 篇')}
