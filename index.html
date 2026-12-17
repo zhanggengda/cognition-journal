@@ -239,6 +239,21 @@ html.compact-reader .reader{padding:12px 14px 26px;background:var(--panel);borde
 .settings-shelf-tools button{min-height:46px;text-align:left}
 html.compact-reader .brand strong{overflow-wrap:anywhere}
 @media print{#settingsShelf{display:none!important}}
+
+/* Compact reading controls live in the dock, not on top of the article. */
+.reader-tray{display:none}
+html.compact-reader[data-app-view=reader]{--dock-height:124px;scroll-padding-bottom:calc(124px + env(safe-area-inset-bottom,0px))}
+html.compact-reader[data-app-view=reader] .reader-pref-fab,
+html.compact-reader[data-app-view=reader] .study-fab,
+html.compact-reader[data-app-view=reader] #readerPrefs{display:none!important}
+html.compact-reader[data-app-view=reader] .app-dock{flex-direction:column;align-items:center}
+html.compact-reader[data-app-view=reader] .reader-tray{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,580px);padding:5px 0 7px;border-bottom:1px solid var(--line)}
+html.compact-reader .app-dock .reader-tray button{display:flex;flex-direction:row;gap:8px;justify-content:center;align-items:center;min-height:44px;min-width:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:4px 8px;font-size:13px;font-weight:650}
+.reader-tray svg{width:17px;height:17px;flex:none}
+.reader-tray .reader-tray-aa{font:650 15px/1 system-ui}
+.reader-tray button:focus-visible{outline:2px solid var(--accent,#4b77c7);outline-offset:-2px}
+@media print{.reader-tray{display:none!important}}
+
 </style><script>/* Mobile viewport fallback */(function(){var root=document.documentElement;function adapt(){var w=window.innerWidth,sw=window.screen&&window.screen.width||w,sh=window.screen&&window.screen.height||0,touch=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0,phone=/Android.*Mobile|iPhone|iPod/i.test(navigator.userAgent)||(touch&&((sw<=600&&sh>sw)||(matchMedia('(orientation: portrait)').matches&&w<=1200)));var compact=w<=900||phone;root.classList.toggle('compact-reader',compact);var scale=phone&&w>650?Math.max(1,Math.min(3,w/(sw>=300&&sw<=600?sw:420))):1;root.style.setProperty('--reader-scale',String(scale));}adapt();window.addEventListener('resize',adapt,{passive:true});})();</script></head><body><header><div class="brand"><div class="logo"><img src="./icons/mark-96.png" alt="" width="96" height="96" decoding="async"></div><div><strong>每日认知边界拓展</strong><div class="eyebrow">COGNITION JOURNAL</div></div></div><div class="head-actions"><button id="mobileList" class="mobile-list" aria-expanded="false">目录</button><button id="homeTop" class="hide-mobile">阅读首页</button><button id="theme" aria-label="切换主题">☾ 夜间</button><button id="importTop" class="primary">＋ 导入文章</button><button id="settingsTop" type="button" aria-label="设置" title="设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-5 1v4"/></svg></button></div><div class="reader-progress" aria-hidden="true"><i></i></div></header>
 <dialog id="settingsShelf" class="reader-pref-dialog" aria-labelledby="settingsShelfTitle"><div class="pref-head"><h2 id="settingsShelfTitle">设置</h2><button id="settingsShelfClose" type="button" aria-label="关闭设置">✕</button></div><div class="settings-shelf-tools"><button id="cloudHome" type="button">跨设备同步</button><button id="syncHome" type="button">同步文章</button><button id="backupHome" type="button">导出记录</button><button id="pwaInstall" type="button">添加到桌面</button></div></dialog>
 <div class="layout" id="layout"><aside><div class="side-sticky"><button class="nav active" id="homeNav"><span>◷　阅读总览</span><span>›</span></button><div class="side-label">文章书架 <span id="sideCount"></span></div><input id="search" type="search" placeholder="搜索标题、关键词" aria-label="搜索文章"><div style="margin-top:8px"><select id="filter" aria-label="阅读状态"><option value="all">全部文章</option><option value="unread">尚未阅读</option><option value="read">已读完成</option></select></div><div id="list" class="article-list"></div><details class="settings"><summary>数据与备份</summary><p>阅读记录保存在当前浏览器。换设备或清除缓存前请导出备份。</p><div class="tools"><button id="mobileImport" class="mobile-import">导入文章</button><button id="backup">导出备份</button><button id="restore">恢复备份</button><button id="sync">同步文章</button></div><p>本地版可批量导入每日 Markdown；在线部署后自动检查同目录 articles.json。</p></details><div class="side-foot" id="sideStatus"></div></div></aside><main id="main" class="main"></main></div><input hidden type="file" id="importInput" accept=".md,.markdown,text/markdown,text/plain" multiple><input hidden type="file" id="restoreInput" accept=".json,application/json"><div id="toast" class="toast" role="status" hidden></div>
@@ -297,7 +312,8 @@ function refreshReaderRail(){
  if(!cover||!reader)return;
  const top=cover.getBoundingClientRect().top+scrollY-(document.querySelector('header')?.offsetHeight||0);
  const bottom=reader.getBoundingClientRect().bottom+scrollY;
- const max=Math.max(1,bottom-innerHeight+56-top);
+ const dockSpace=document.documentElement.classList.contains("compact-reader")?(document.querySelector(".app-dock")?.offsetHeight||56):56;
+ const max=Math.max(1,bottom-innerHeight+dockSpace-top);
  const n=Math.round(Math.max(0,Math.min(1,(scrollY-top)/max))*100);
  document.documentElement.style.setProperty('--reader-progress',n+'%');
  const status=$('readerTocProgress');if(status)status.textContent='阅读进度 '+n+'%';
@@ -420,7 +436,15 @@ const MAIL_READ_KEY='cognition-feedback-read-v7';
 let appView='home',appArticleFilter='all',appArticleSearch='',appMailFilter='all',appMailDetail=null,appReviews=[],appEntries=[],appMailLoading=false,appMailError='',appMailLoaded=false,appMailRequest=null;
 let appMailRead=new Set();
 try{const arr=JSON.parse(localStorage.getItem(MAIL_READ_KEY)||'[]');if(Array.isArray(arr))appMailRead=new Set(arr.filter(x=>typeof x==='string').slice(0,5000))}catch{}
-const appDock=document.createElement('nav');appDock.className='app-dock';appDock.setAttribute('aria-label','主要导航');appDock.innerHTML='<div class="app-dock-inner">'+[['home','首页'],['articles','文章'],['bookmarks','书签'],['inbox','回信']].map(([k,t])=>'<button type="button" data-app-tab="'+k+'">'+APP_ICONS[k]+'<span>'+t+'</span>'+(k==='inbox'?'<span class="dock-count" hidden></span>':'')+'</button>').join('')+'</div>';document.body.append(appDock);
+const appDock=document.createElement('nav');appDock.className='app-dock';appDock.setAttribute('aria-label','主要导航');appDock.innerHTML='<div class="app-dock-inner">'+[['home','首页'],['articles','文章'],['bookmarks','书签'],['inbox','回信']].map(([k,t])=>'<button type="button" data-app-tab="'+k+'">'+APP_ICONS[k]+'<span>'+t+'</span>'+(k==='inbox'?'<span class="dock-count" hidden></span>':'')+'</button>').join('')+'</div>';const readerTray=document.createElement('div');
+readerTray.className='reader-tray';
+readerTray.setAttribute('role','group');
+readerTray.setAttribute('aria-label','阅读工具');
+readerTray.innerHTML='<button type="button" data-tray="prefs"><span aria-hidden="true" class="reader-tray-aa">Aa</span>阅读设置</button><button type="button" data-tray="study">'+studyIcon+'<span>章节与书签</span></button>';
+readerTray.querySelector('[data-tray=prefs]').onclick=openPrefs;
+readerTray.querySelector('[data-tray=study]').onclick=()=>openStudyPanel('sections');
+appDock.prepend(readerTray);
+document.body.append(appDock);
 function appSetView(view){appView=view;document.documentElement.dataset.appView=view;const active=view==='reader'?'articles':view;appDock.querySelectorAll('[data-app-tab]').forEach(b=>{if(b.dataset.appTab===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});studyFab.hidden=view!=='reader';prefFab.hidden=view!=='reader';updateMailBadge()}
 function updateMailBadge(){const n=appReviews.filter(r=>!appMailRead.has(r.reflection_id)).length,b=appDock.querySelector('.dock-count');b.hidden=!n;b.textContent=n>99?'99+':String(n);appDock.querySelector('[data-app-tab=inbox]').setAttribute('aria-label',n?'回信，'+n+'封未读':'回信')}
 function closeAppSidebar(){$('layout').classList.remove('show-list');$('mobileList').setAttribute('aria-expanded','false');if(studyDialog.open)studyDialog.close()}
