@@ -1,7 +1,9 @@
 {
   "version": 1,
   "records": {
-    "reads": {},
+    "reads": {
+      "002": "2026-12-18"
+    },
     "bookmarks": {},
     "mail": {}
   }
