@@ -264,6 +264,23 @@ html:not(.compact-reader) .reading-layout:not(.reader-focus){
 html:not(.compact-reader)[data-app-view=reader] .page-top:has(+ .reading-layout:not(.reader-focus)){
  max-width:1010px;margin-inline:0;
 }
+/* Wide reading: balance gutters instead of shifting the whole spread left. */
+@media screen and (min-width:1480px){
+ html:not(.compact-reader)[data-app-view=reader] .layout{
+  width:min(100%,1840px);margin-inline:auto;
+ }
+ html:not(.compact-reader) .reading-layout:not(.reader-focus),
+ html:not(.compact-reader)[data-app-view=reader] .page-top:has(+ .reading-layout:not(.reader-focus)){
+  max-width:1194px;margin-inline:auto;
+ }
+ html:not(.compact-reader) .reading-layout:not(.reader-focus){
+  grid-template-columns:minmax(0,1fr) clamp(235px,17vw,300px);
+  gap:17px clamp(25px,2vw,34px);
+ }
+ html:not(.compact-reader) .reading-layout:not(.reader-focus) .bodytext{
+  max-width:710px;margin-inline:auto;
+ }
+}
 html.compact-reader .reading-layout{display:flex;flex-direction:column;gap:12px}
 html.compact-reader .reader-cover{order:0;padding:19px 16px}
 html.compact-reader .reader-cover h1{font-size:clamp(25px,6.7vw,31px)}
