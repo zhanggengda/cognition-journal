@@ -252,6 +252,18 @@ html:not(.compact-reader) .reader{padding:18px clamp(24px,3.3vw,44px) 32px;borde
 .toc-progress{border-top:1px solid var(--line);padding:8px 4px 0;margin-top:9px;color:var(--muted);font-size:11px}
 .reading-layout.reader-focus .toc{display:none}
 html:not(.compact-reader)[data-app-view=reader] .page-top{max-width:942px;margin:0 auto 15px}
+/* Align the open reading spread with the bookshelf, without widening long lines. */
+html:not(.compact-reader)[data-app-view=reader] .main:has(.reading-layout:not(.reader-focus)){
+ padding-inline:clamp(20px,2.4vw,42px);
+}
+html:not(.compact-reader) .reading-layout:not(.reader-focus){
+ max-width:1010px;margin-inline:0;
+ grid-template-columns:minmax(0,760px) minmax(150px,220px);
+ justify-content:start;
+}
+html:not(.compact-reader)[data-app-view=reader] .page-top:has(+ .reading-layout:not(.reader-focus)){
+ max-width:1010px;margin-inline:0;
+}
 html.compact-reader .reading-layout{display:flex;flex-direction:column;gap:12px}
 html.compact-reader .reader-cover{order:0;padding:19px 16px}
 html.compact-reader .reader-cover h1{font-size:clamp(25px,6.7vw,31px)}
