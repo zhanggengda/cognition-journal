@@ -356,8 +356,67 @@ html.compact-reader .app-dock .reader-tray button{display:flex;flex-direction:ro
 ::highlight(cog-line){text-decoration:underline #cb8842 2px;text-underline-offset:.17em}
 ::highlight(cog-jump){background-color:#f2bc44a0}
 [data-anno-fallback=color]{background:#e9bb4960}[data-anno-fallback=line]{text-decoration:underline #cb8842 2px;text-underline-offset:.17em}
-@media(max-width:680px),(pointer:coarse){.anno-tools{left:50%!important;top:auto!important;bottom:calc(83px + env(safe-area-inset-bottom,0px));transform:translateX(-50%)}}
+.anno-tools{display:grid;gap:3px;width:max-content;max-width:calc(100vw - 16px);transform:translateX(-50%)}.anno-actions,.anno-colors{display:flex;gap:2px;justify-content:center}
+.anno-tools .anno-swatch{padding:0;min-width:41px;display:grid;place-items:center;border-color:transparent;background:transparent}
+.anno-swatch i{display:block;width:19px;height:19px;border-radius:50%;border:1px solid #1e2d3450}
+.anno-swatch[aria-pressed=true] i{outline:2px solid var(--ink);outline-offset:3px}.anno-tools [hidden]{display:none!important}
+::highlight(cog-color-amber){background-color:#efbb5280}
+::highlight(cog-line-amber){text-decoration:underline #955701 2px}
+html[data-theme=dark] .reader ::highlight(cog-color-amber){background-color:#efbb5245}
+html[data-theme=dark] .reader ::highlight(cog-line-amber){text-decoration-color:#ffd07a}
+[data-anno-fallback=color][data-anno-color=amber]{background:#efbb5280}
+[data-anno-fallback=line][data-anno-color=amber]{text-decoration-color:#955701}
+html[data-theme=dark] [data-anno-fallback=color][data-anno-color=amber]{background:#efbb5245}
+html[data-theme=dark] [data-anno-fallback=line][data-anno-color=amber]{text-decoration-color:#ffd07a}
+.anno-swatch[data-color=amber] i{background:#efbb52}
+::highlight(cog-color-mint){background-color:#62be9280}
+::highlight(cog-line-mint){text-decoration:underline #16704a 2px}
+html[data-theme=dark] .reader ::highlight(cog-color-mint){background-color:#62be9245}
+html[data-theme=dark] .reader ::highlight(cog-line-mint){text-decoration-color:#84dabb}
+[data-anno-fallback=color][data-anno-color=mint]{background:#62be9280}
+[data-anno-fallback=line][data-anno-color=mint]{text-decoration-color:#16704a}
+html[data-theme=dark] [data-anno-fallback=color][data-anno-color=mint]{background:#62be9245}
+html[data-theme=dark] [data-anno-fallback=line][data-anno-color=mint]{text-decoration-color:#84dabb}
+.anno-swatch[data-color=mint] i{background:#62be92}
+::highlight(cog-color-sky){background-color:#78b6ec80}
+::highlight(cog-line-sky){text-decoration:underline #235f9c 2px}
+html[data-theme=dark] .reader ::highlight(cog-color-sky){background-color:#78b6ec49}
+html[data-theme=dark] .reader ::highlight(cog-line-sky){text-decoration-color:#91c9ff}
+[data-anno-fallback=color][data-anno-color=sky]{background:#78b6ec80}
+[data-anno-fallback=line][data-anno-color=sky]{text-decoration-color:#235f9c}
+html[data-theme=dark] [data-anno-fallback=color][data-anno-color=sky]{background:#78b6ec49}
+html[data-theme=dark] [data-anno-fallback=line][data-anno-color=sky]{text-decoration-color:#91c9ff}
+.anno-swatch[data-color=sky] i{background:#78b6ec}
+::highlight(cog-color-rose){background-color:#e9909f80}
+::highlight(cog-line-rose){text-decoration:underline #a53358 2px}
+html[data-theme=dark] .reader ::highlight(cog-color-rose){background-color:#e9909f45}
+html[data-theme=dark] .reader ::highlight(cog-line-rose){text-decoration-color:#ffa4bc}
+[data-anno-fallback=color][data-anno-color=rose]{background:#e9909f80}
+[data-anno-fallback=line][data-anno-color=rose]{text-decoration-color:#a53358}
+html[data-theme=dark] [data-anno-fallback=color][data-anno-color=rose]{background:#e9909f45}
+html[data-theme=dark] [data-anno-fallback=line][data-anno-color=rose]{text-decoration-color:#ffa4bc}
+.anno-swatch[data-color=rose] i{background:#e9909f}
+::highlight(cog-color-lilac){background-color:#b6a1e480}
+::highlight(cog-line-lilac){text-decoration:underline #674499 2px}
+html[data-theme=dark] .reader ::highlight(cog-color-lilac){background-color:#b6a1e448}
+html[data-theme=dark] .reader ::highlight(cog-line-lilac){text-decoration-color:#d1b5ff}
+[data-anno-fallback=color][data-anno-color=lilac]{background:#b6a1e480}
+[data-anno-fallback=line][data-anno-color=lilac]{text-decoration-color:#674499}
+html[data-theme=dark] [data-anno-fallback=color][data-anno-color=lilac]{background:#b6a1e448}
+html[data-theme=dark] [data-anno-fallback=line][data-anno-color=lilac]{text-decoration-color:#d1b5ff}
+.anno-swatch[data-color=lilac] i{background:#b6a1e4}
 @media print{.anno-tools{display:none!important}}
+
+@media(pointer:coarse){.reader .bodytext > :is(p,ul,ol,blockquote,pre){user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}}
+html[data-touch-reading=true] .reader .bodytext > :is(p,ul,ol,blockquote,pre){user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.anno-actions button{white-space:nowrap;padding-inline:8px}
+.anno-handle:not([hidden]){position:fixed;z-index:201;width:27px;height:38px;min-height:0;padding:0;transform:translateX(-50%);border:0;background:transparent;touch-action:none;user-select:none}
+.anno-handle::after{content:'';display:block;position:absolute;left:9px;top:6px;width:10px;height:10px;border:2px solid var(--panel);background:var(--accent);border-radius:50%}
+.anno-handle::before{content:'';position:absolute;left:13px;top:0;width:2px;height:8px;background:var(--accent)}
+.anno-handle[data-side=start]{transform:translate(-77%,-6px)}
+.anno-handle[data-side=end]{transform:translate(-23%,-6px)}
+::highlight(cog-select){background-color:#608dd15e}
+.anno-selection-overlay{pointer-events:none}.anno-selection-overlay i{position:fixed;background:#608dd15e;pointer-events:none}
 </style><script>/* Mobile viewport fallback */(function(){var root=document.documentElement;function adapt(){var w=window.innerWidth,sw=window.screen&&window.screen.width||w,sh=window.screen&&window.screen.height||0,touch=matchMedia('(pointer: coarse)').matches||navigator.maxTouchPoints>0,phone=/Android.*Mobile|iPhone|iPod/i.test(navigator.userAgent)||(touch&&((sw<=600&&sh>sw)||(matchMedia('(orientation: portrait)').matches&&w<=1200)));var compact=w<=900||phone;root.classList.toggle('compact-reader',compact);var scale=phone&&w>650?Math.max(1,Math.min(3,w/(sw>=300&&sw<=600?sw:420))):1;root.style.setProperty('--reader-scale',String(scale));}adapt();window.addEventListener('resize',adapt,{passive:true});})();</script></head><body><header><div class="brand"><div class="logo"><img src="./icons/mark-96.png" alt="" width="96" height="96" decoding="async"></div><div><strong>每日认知边界拓展</strong><div class="eyebrow">COGNITION JOURNAL</div></div></div><div class="head-actions"><button id="mobileList" class="mobile-list" aria-expanded="false">目录</button><button id="homeTop" class="hide-mobile">阅读首页</button><button id="theme" aria-label="切换主题">☾ 夜间</button><button id="importTop" class="primary">＋ 导入文章</button><button id="settingsTop" type="button" aria-label="设置" title="设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-5 1v4"/></svg></button></div><div class="reader-progress" aria-hidden="true"><i></i></div></header>
 <dialog id="settingsShelf" class="reader-pref-dialog" aria-labelledby="settingsShelfTitle"><div class="pref-head"><h2 id="settingsShelfTitle">设置</h2><button id="settingsShelfClose" type="button" aria-label="关闭设置">✕</button></div><div class="settings-shelf-tools"><button id="cloudHome" type="button">跨设备同步</button><button id="syncHome" type="button">同步文章</button><button id="backupHome" type="button">导出记录</button><button id="pwaInstall" type="button">添加到桌面</button></div></dialog>
 <div class="layout" id="layout"><aside><div class="side-sticky"><button class="nav active" id="homeNav"><span>◷　阅读总览</span><span>›</span></button><div class="side-label">文章书架 <span id="sideCount"></span></div><input id="search" type="search" placeholder="搜索标题、关键词" aria-label="搜索文章"><div style="margin-top:8px"><select id="filter" aria-label="阅读状态"><option value="all">全部文章</option><option value="unread">尚未阅读</option><option value="read">已读完成</option></select></div><div id="list" class="article-list"></div><details class="settings"><summary>数据与备份</summary><p>阅读记录保存在当前浏览器。换设备或清除缓存前请导出备份。</p><div class="tools"><button id="mobileImport" class="mobile-import">导入文章</button><button id="backup">导出备份</button><button id="restore">恢复备份</button><button id="sync">同步文章</button></div><p>本地版可批量导入每日 Markdown；在线部署后自动检查同目录 articles.json。</p></details><div class="side-foot" id="sideStatus"></div></div></aside><main id="main" class="main"></main></div><input hidden type="file" id="importInput" accept=".md,.markdown,text/markdown,text/plain" multiple><input hidden type="file" id="restoreInput" accept=".json,application/json"><div id="toast" class="toast" role="status" hidden></div>
@@ -721,12 +780,31 @@ cloudUpdateUI();
 
 /* Local passage marks: store exact quote and offsets, never upload. */
 const ANNO_KEY='cognition-passage-marks-v1';
-let annotations=[],annoView='sections',annoSelection=null,annoTimer;
+const annoColors={amber:'琥珀',mint:'薄荷',sky:'晴蓝',rose:'珊瑚',lilac:'丁香'};
+const annoGetColor=m=>Object.hasOwn(annoColors,m?.color)?m.color:'amber';
+let annotations=[],annoView='sections',annoSelection=null,annoTimer,annoColor='amber',annoTap=false,annoRect=null,annoAutoScroll=0;
+
 const annoValid=m=>m&&typeof m.id==='string'&&/^\d{3,6}$/.test(m.article)&&['line','color'].includes(m.kind)&&Array.isArray(m.parts)&&m.parts.length>0&&m.parts.length<=40&&m.parts.every(p=>Number.isInteger(p.i)&&p.i>=0&&Number.isInteger(p.a)&&p.a>=0&&typeof p.q==='string'&&p.q.length>0&&p.q.length<=2200);
 try{const a=JSON.parse(localStorage.getItem(ANNO_KEY)||'[]');if(Array.isArray(a))annotations=a.filter(annoValid).slice(0,600)}catch{}
 const annoBlocks=()=>Array.from(document.querySelectorAll('.reader .bodytext > :is(p,ul,ol,blockquote,pre)'));
-const annoToolbar=document.createElement('div');annoToolbar.className='anno-tools';annoToolbar.hidden=true;annoToolbar.setAttribute('role','group');annoToolbar.setAttribute('aria-label','选中文字标记');annoToolbar.innerHTML='<button type="button" data-kind="line">划线</button><button type="button" data-kind="color">高亮</button>';document.body.append(annoToolbar);
-function annoHide(){annoToolbar.hidden=true;annoSelection=null}
+const annoToolbar=document.createElement('div');annoToolbar.className='anno-tools';annoToolbar.hidden=true;annoToolbar.setAttribute('role','group');annoToolbar.setAttribute('aria-label','选中文字标记');annoToolbar.innerHTML='<div class="anno-colors" role="group" aria-label="标记颜色">'+Object.entries(annoColors).map(([id,name])=>'<button type="button" class="anno-swatch" data-color="'+id+'" aria-label="'+name+'" aria-pressed="false"><i aria-hidden="true"></i></button>').join('')+'</div><div class="anno-actions"><button type="button" data-kind="line">划线</button><button type="button" data-kind="color">高亮</button><button type="button" data-copy>复制</button><button type="button" data-remove hidden>取消标记</button></div>';document.body.append(annoToolbar);
+function annoHide(){annoToolbar.hidden=true;annoSelection=null;annoTap=false;annoRect=null;touchClear()}
+function annoPlace(rect){
+ annoRect=rect;annoToolbar.hidden=false;
+ annoToolbar.querySelector('[data-remove]').hidden=!annoSelection?.existing;
+ annoToolbar.querySelectorAll('[data-color]').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.color===annoColor)));
+ const w=annoToolbar.offsetWidth,room=innerWidth/2,half=Math.min(w/2,room-10);
+ const center=Math.max(half+8,Math.min(innerWidth-half-8,(rect.left+rect.right)/2));
+ annoToolbar.style.left=center+'px';annoToolbar.style.top=Math.max(8,rect.bottom+9)+'px';
+}
+function annoShow(parts,rect,existing=null,fromTap=false){
+ if(!annoSelection||annoSelection.existing!==existing?.id)annoColor=annoGetColor(existing);
+ annoSelection={article:current,parts,existing:existing?.id};annoTap=fromTap;annoPlace(rect);
+}
+function annoMatch(parts){
+ const relevant=annotations.filter(x=>x.article===current);
+ return relevant.find(x=>JSON.stringify(x.parts)===JSON.stringify(parts))||relevant.find(x=>parts.some(p=>x.parts.some(q=>q.i===p.i&&q.a<p.a+p.q.length&&p.a<q.a+q.q.length)));
+}
 function annoPieces(r){
  const out=[];
  for(const [i,el] of annoBlocks().entries()){
@@ -741,33 +819,60 @@ function annoPieces(r){
  return out;
 }
 function annoUpdate(){
+ if(touchRange)return;
  if(appView!=='reader'||!current){annoHide();return}
  const s=window.getSelection(),body=document.querySelector('.reader .bodytext');
- if(!s||s.isCollapsed||!s.rangeCount||!body?.contains(s.anchorNode)||!body.contains(s.focusNode)){if(!annoToolbar.contains(document.activeElement))annoHide();return}
+ if(!s||s.isCollapsed||!s.rangeCount||!body?.contains(s.anchorNode)||!body.contains(s.focusNode)){if(!annoTap&&!annoToolbar.contains(document.activeElement))annoHide();return}
  const r=s.getRangeAt(0);const blocks=annoBlocks();
  if(!blocks.some(b=>b.contains(r.startContainer))||!blocks.some(b=>b.contains(r.endContainer))||!r.toString().trim()||r.toString().length>2200){annoHide();return}
  const parts=annoPieces(r);if(!parts.length||parts.length>40){annoHide();return}
- annoSelection={article:current,parts};const rect=r.getBoundingClientRect();
+ const rect=r.getBoundingClientRect();
  if(rect.bottom<0||rect.top>innerHeight){annoHide();return}
- annoToolbar.style.left=Math.max(88,Math.min(innerWidth-88,rect.left+rect.width/2))+'px';
- annoToolbar.style.top=Math.max(64,rect.top-8)+'px';annoToolbar.hidden=false;
+ if(rect.bottom+115>innerHeight-75&&rect.height<innerHeight-210&&annoToolbar.hidden){annoAutoScroll=Date.now()+180;window.scrollBy({top:rect.bottom+190-innerHeight,behavior:'instant'});const after=r.getBoundingClientRect();annoShow(parts,after,annoMatch(parts));return}
+ annoShow(parts,rect,annoMatch(parts));
 }
 const annoQueue=()=>{clearTimeout(annoTimer);annoTimer=setTimeout(annoUpdate,100)};
 document.addEventListener('selectionchange',annoQueue);
-window.addEventListener('scroll',()=>{if(!annoToolbar.hidden)annoQueue()},{passive:true});
+window.addEventListener('scroll',()=>{if(touchRange){touchDraw();return}if(Date.now()<annoAutoScroll)return;if(annoTap)annoHide();else if(!annoToolbar.hidden)annoQueue()},{passive:true});
 window.addEventListener('resize',()=>{if(!annoToolbar.hidden)annoQueue()},{passive:true});
 window.addEventListener('keydown',e=>{if(e.key==='Escape')annoHide()});
 function annoStore(next){try{localStorage.setItem(ANNO_KEY,JSON.stringify(next));annotations=next;return true}catch{toast('本机存储不足，未保存这条标记');return false}}
 annoToolbar.addEventListener('pointerdown',e=>e.preventDefault());
-annoToolbar.addEventListener('click',e=>{
- const kind=e.target.closest('[data-kind]')?.dataset.kind,m=annoSelection;
- if(!kind||!m||m.article!==current)return;
- const duplicate=annotations.find(x=>x.article===m.article&&JSON.stringify(x.parts)===JSON.stringify(m.parts));
- if(!duplicate&&annotations.length>=600){toast('已保存 600 条标记，请先整理');return}
- const id=duplicate?.id||(crypto.randomUUID?.()||String(Date.now()));
- if(!annoStore([{...m,id,kind},...annotations.filter(x=>x.id!==id)]))return;
+annoToolbar.addEventListener('click',async e=>{
+ const swatch=e.target.closest('[data-color]'), m=annoSelection;
+ if(!m||m.article!==current)return;
+ if(e.target.closest('[data-copy]')){
+  const content=m.parts.map(p=>p.q).join('\n');
+  try{await navigator.clipboard.writeText(content)}catch{const t=document.createElement('textarea');t.value=content;t.readOnly=true;t.style.cssText='position:fixed;left:-2000px;top:0';document.body.append(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch{}t.remove();if(!ok){toast('未能复制，请在浏览器中允许剪贴板访问');return}}
+  window.getSelection()?.removeAllRanges();annoHide();toast('已复制选中文字');return;
+ }
+ if(swatch){annoColor=swatch.dataset.color;annoPlace(annoRect);return}
+ const existing=annotations.find(x=>x.id===m.existing);
+ if(e.target.closest('[data-remove]')){
+  if(!existing||!annoStore(annotations.filter(x=>x.id!==existing.id)))return;
+  window.getSelection()?.removeAllRanges();annoHide();annoPaint();toast('已取消标记');return;
+ }
+ const kind=e.target.closest('[data-kind]')?.dataset.kind;if(!kind)return;
+ if(!existing&&annotations.length>=600){toast('已保存 600 条标记，请先整理');return}
+ const id=existing?.id||(crypto.randomUUID?.()||String(Date.now()));
+ if(!annoStore([{id,article:m.article,parts:m.parts,kind,color:annoColor},...annotations.filter(x=>x.id!==id)]))return;
  window.getSelection()?.removeAllRanges();annoHide();annoPaint();
- toast(kind==='line'?'划线已保存，可在书签 → 划线与高亮查看':'高亮已保存，可在书签 → 划线与高亮查看');
+ toast(kind==='line'?'划线已保存':'高亮已保存');
+});
+document.addEventListener('click',e=>{
+ if(appView!=='reader'||annoToolbar.contains(e.target)||e.target.closest('.anno-handle')||Date.now()<touchSuppress)return;
+ if(touchRange){annoHide();return}
+ if(!e.target.closest('.reader .bodytext')||e.target.closest('a,button,input,textarea,label')){if(annoTap)annoHide();return}
+ if(window.getSelection()?.isCollapsed===false)return;
+ const blocks=annoBlocks();
+ for(const m of annotations.filter(x=>x.article===current))for(const p of m.parts){
+  const r=annoResolve(p,blocks);if(!r)continue;
+  for(const box of r.getClientRects())if(e.clientX>=box.left-2&&e.clientX<=box.right+2&&e.clientY>=box.top-4&&e.clientY<=box.bottom+4){
+   let rect=r.getBoundingClientRect();if(rect.bottom+190>innerHeight&&rect.height<innerHeight-210){annoAutoScroll=Date.now()+180;window.scrollBy({top:rect.bottom+190-innerHeight,behavior:'instant'});rect=r.getBoundingClientRect()}
+   annoShow(m.parts,rect,m,true);return;
+  }
+ }
+ annoHide();
 });
 function annoResolve(p,blocks){
  let el=blocks[p.i],a=p.a;
@@ -785,9 +890,9 @@ function annoPaint(){
  annoHide();
  const blocks=annoBlocks();
  if(window.CSS?.highlights&&typeof Highlight==='function'){
-  for(const kind of ['line','color']){
-   const ranges=annotations.filter(m=>m.kind===kind&&m.article===current).flatMap(m=>m.parts.map(p=>annoResolve(p,blocks)).filter(Boolean));
-   CSS.highlights.set('cog-'+kind,new Highlight(...ranges));
+  for(const kind of ['line','color'])for(const color of Object.keys(annoColors)){
+   const ranges=annotations.filter(m=>m.kind===kind&&m.article===current&&annoGetColor(m)===color).flatMap(m=>m.parts.map(p=>annoResolve(p,blocks)).filter(Boolean));
+   CSS.highlights.set('cog-'+kind+'-'+color,new Highlight(...ranges));
   }
  }else{
   for(const el of blocks){const existing=el.querySelectorAll('[data-anno-fallback]');if(existing.length&&!el.dataset.posSignature)el.dataset.posSignature=posHash(el);for(const span of existing)span.replaceWith(...span.childNodes);el.normalize()}
@@ -800,7 +905,7 @@ function annoPaint(){
     const a=text===r.startContainer?r.startOffset:0,b=text===r.endContainer?r.endOffset:text.length;
     if(b<=a)continue;
     const block=blocks.find(el=>el.contains(text));if(block&&!block.dataset.posSignature)block.dataset.posSignature=posHash(block);
-    const pick=document.createRange();pick.setStart(text,a);pick.setEnd(text,b);const span=document.createElement('span');span.dataset.annoFallback=m.kind;pick.surroundContents(span);
+    const pick=document.createRange();pick.setStart(text,a);pick.setEnd(text,b);const span=document.createElement('span');span.dataset.annoFallback=m.kind;span.dataset.annoColor=annoGetColor(m);pick.surroundContents(span);
    }
   }
  }
@@ -833,13 +938,90 @@ function annoPanel(){
    const group=document.createElement('section');group.className='card anno-group';const h=document.createElement('h2');h.textContent='第 '+id+' 篇 · '+(articles.find(a=>a.id===id)?.title||'文章');group.append(h);
    for(const a of items){
     const row=document.createElement('div');row.className='anno-row';const jump=document.createElement('button');jump.type='button';jump.className='anno-jump';
-    const type=document.createElement('small');type.textContent=a.kind==='line'?'划线':'高亮';const quote=document.createElement('span');quote.textContent=a.parts.map(p=>p.q).join(' … ');jump.append(type,quote);jump.onclick=()=>annoJump(a);
+    const type=document.createElement('small');type.textContent=(a.kind==='line'?'划线':'高亮')+' · '+annoColors[annoGetColor(a)];const quote=document.createElement('span');quote.textContent=a.parts.map(p=>p.q).join(' … ');jump.append(type,quote);jump.onclick=()=>annoJump(a);
     const del=document.createElement('button');del.type='button';del.textContent='移除';del.setAttribute('aria-label','移除此条'+type.textContent);del.onclick=()=>{if(annoStore(annotations.filter(x=>x.id!==a.id))){show();(list.querySelector('button')||tabs.querySelector('[data-tab="passages"]')).focus({preventScroll:true});toast('已移除标记')}};
     row.append(jump,del);group.append(row);
    }list.append(group);
   }
  }
  tabs.onclick=e=>{const tab=e.target.closest('[data-tab]')?.dataset.tab;if(tab){annoView=tab;show()}};show();
+}
+
+/* Touch readers use in-page selection to avoid Android's native action menu. */
+let touchRange=null,touchPress=null,touchSuppress=0,touchDragging='',touchOverlay;
+const touchDots=['start','end'].map(side=>{
+ const b=document.createElement('button');b.type='button';b.className='anno-handle';b.dataset.side=side;b.hidden=true;b.setAttribute('aria-label',side==='start'?'拖动选区起点':'拖动选区终点');document.body.append(b);return b;
+});
+function touchClear(){
+ touchRange=null;touchDragging='';
+ for(const b of touchDots)b.hidden=true;
+ if(window.CSS?.highlights)CSS.highlights.delete('cog-select');
+ touchOverlay?.replaceChildren();
+}
+function touchZone(t){return t instanceof Element&&t.closest('.reader .bodytext > :is(p,ul,ol,blockquote,pre)')&&!t.closest('a,button,input,textarea,select,summary')}
+function touchPoint(x,y){
+ const d=document;
+ let n=d.caretPositionFromPoint?.(x,y),t=n?.offsetNode,o=n?.offset;
+ if(!t){n=d.caretRangeFromPoint?.(x,y);t=n?.startContainer;o=n?.startOffset}
+ if(t?.nodeType!==3||!touchZone(t.parentElement))return null;
+ return {t,o:Math.min(o,t.length)};
+}
+function touchWord(point){
+ const {t,o}=point,s=t.data;if(!s.length)return null;
+ const at=Math.min(o,s.length-1);let a=at,b=at+1;
+ if(typeof Intl.Segmenter==='function'){
+  const seg=[...new Intl.Segmenter('zh-CN',{granularity:'sentence'}).segment(s)].find(v=>at>=v.index&&at<v.index+v.segment.length);
+  if(seg&&seg.segment.length<=190){a=seg.index;b=a+seg.segment.length}
+ }
+ const r=document.createRange();r.setStart(t,a);r.setEnd(t,b);return r;
+}
+function touchDraw(){
+ if(!touchRange)return;
+ const boxes=[...touchRange.getClientRects()].filter(r=>r.width>0&&r.height>0);
+ if(!boxes.length){annoHide();return}
+ if(window.CSS?.highlights&&typeof Highlight==='function')CSS.highlights.set('cog-select',new Highlight(touchRange));
+ else{
+  if(!touchOverlay){touchOverlay=document.createElement('div');touchOverlay.className='anno-selection-overlay';document.body.append(touchOverlay)}
+  touchOverlay.replaceChildren(...boxes.map(r=>{const w=document.createElement('i');w.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';return w}));
+ }
+ const first=boxes[0],last=boxes[boxes.length-1],rect=touchRange.getBoundingClientRect();
+ for(const [i,b] of touchDots.entries()){
+  const q=i?last:first;b.hidden=q.bottom<0||q.bottom>innerHeight;b.style.left=Math.max(13,Math.min(innerWidth-13,i?q.right:q.left))+'px';b.style.top=q.bottom+'px';
+ }
+ const parts=annoPieces(touchRange);if(parts.length&&!touchDragging){
+  if(last.bottom<0||first.top>innerHeight){annoToolbar.hidden=true;return}
+  annoShow(parts,{left:last.left,right:last.right,bottom:last.bottom},annoMatch(parts));
+ }else annoToolbar.hidden=true;
+}
+function touchStart(e){
+ if(e.pointerType!=='touch'||!touchZone(e.target)||!e.isPrimary)return;
+ document.documentElement.dataset.touchReading='true';
+ if(touchRange){annoHide();touchSuppress=Date.now()+350;return}
+ const x=e.clientX,y=e.clientY;
+ touchPress={x,y,id:e.pointerId,timer:setTimeout(()=>{
+  const r=touchPoint(x,y);if(!r)return;
+  touchRange=touchWord(r);if(!touchRange)return;
+  touchSuppress=Date.now()+800;window.getSelection()?.removeAllRanges();
+  const rect=touchRange.getBoundingClientRect();
+  if(rect.bottom+210>innerHeight&&rect.height<innerHeight-240)scrollBy({top:rect.bottom+210-innerHeight,behavior:'instant'});
+  touchDraw();
+ },380)};
+}
+function touchStop(e){if(!touchPress||e.pointerId!==touchPress.id)return;clearTimeout(touchPress.timer);touchPress=null}
+document.addEventListener('pointerdown',touchStart,{passive:true});
+document.addEventListener('pointermove',e=>{if(touchPress&&Math.hypot(e.clientX-touchPress.x,e.clientY-touchPress.y)>9)touchStop(e)},{passive:true});
+document.addEventListener('pointerup',touchStop,{passive:true});document.addEventListener('pointercancel',touchStop,{passive:true});
+document.addEventListener('contextmenu',e=>{if(touchZone(e.target)&&(e.pointerType==='touch'||matchMedia('(pointer:coarse)').matches||document.documentElement.dataset.touchReading==='true'))e.preventDefault()});
+for(const b of touchDots){
+ b.addEventListener('pointerdown',e=>{if(!touchRange)return;e.preventDefault();touchDragging=b.dataset.side;b.setPointerCapture(e.pointerId);annoToolbar.hidden=true;});
+ b.addEventListener('pointermove',e=>{
+  if(!touchRange||!touchDragging||!b.hasPointerCapture(e.pointerId))return;
+  const p=touchPoint(e.clientX,e.clientY-13);if(!p)return;
+  const r=touchRange.cloneRange();if(touchDragging==='start')r.setStart(p.t,p.o);else r.setEnd(p.t,p.o);
+  if(!r.collapsed&&r.toString().length<=2200){touchRange=r;touchDraw()}
+ });
+ const stop=e=>{if(!touchDragging)return;touchDragging='';touchSuppress=Date.now()+350;if(touchRange){const rect=touchRange.getBoundingClientRect();if(rect.bottom+175>innerHeight&&rect.height<innerHeight-220)scrollBy({top:rect.bottom+175-innerHeight,behavior:'instant'});touchDraw()}};
+ b.addEventListener('pointerup',stop);b.addEventListener('pointercancel',stop);
 }
 
 /* Reading position: separate opt-in record, compatible with older clients. */
