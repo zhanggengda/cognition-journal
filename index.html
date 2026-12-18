@@ -313,6 +313,10 @@ html.compact-reader[data-app-view=reader] #readerPrefs{display:none!important}
 html.compact-reader[data-app-view=reader] .app-dock{flex-direction:column;align-items:center}
 html.compact-reader[data-app-view=reader] .reader-tray{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:8px;width:min(100%,580px);padding:5px 0 7px;border-bottom:1px solid var(--line)}
 html.compact-reader .app-dock .reader-tray button{display:flex;flex-direction:row;gap:8px;justify-content:center;align-items:center;min-height:44px;min-width:0;border-radius:10px;background:var(--bg);color:var(--ink);padding:4px 8px;font-size:13px;font-weight:650}
+html.compact-reader[data-app-view=reader] .reader-tray{grid-template-columns:1fr 1.16fr .78fr;gap:5px}
+html.compact-reader .app-dock .reader-tray button{gap:5px;padding-inline:4px;white-space:nowrap}
+html.compact-reader .app-dock .reader-tray [data-tray=select][aria-pressed=true]{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+html[data-cog-pick=true] .reader .bodytext > :is(p,ul,ol,blockquote,pre){cursor:crosshair;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .reader-tray svg{width:17px;height:17px;flex:none}
 .reader-tray .reader-tray-aa{font:650 15px/1 system-ui}
 .reader-tray button:focus-visible{outline:2px solid var(--accent,#4b77c7);outline-offset:-2px}
@@ -495,7 +499,7 @@ function initReaderRail(){
 }
 window.addEventListener('scroll',queueReaderRail,{passive:true});
 window.addEventListener('resize',queueReaderRail,{passive:true});
-function renderReader(scroll=true){appSetView('reader');const a=articles.find(x=>x.id===current);if(!a){renderHome();return}const r=markdown(a.body),idx=articles.indexOf(a),older=articles[idx+1],newer=articles[idx-1];$('main').innerHTML=`<div class="page-top"><div class="tools"><button data-home>‹ 返回上一页</button><span class="muted small">第 ${a.id} 篇 / ${articles.length} 篇存档</span></div><div class="tools"><button type="button" id="tocRailToggle" aria-expanded="true" aria-controls="readerToc">收起目录</button><button id="readerPrefs">Aa 阅读设置</button><button id="downloadMd">下载 MD</button><button id="printArticle">打印 / PDF</button></div></div><div class="reading-layout"><section class="reader-cover"><svg class="horizon-art" viewBox="0 0 470 254" aria-hidden="true" focusable="false"><defs><linearGradient id="hj-plane" x2="1" y2="1"><stop stop-color="var(--glass-a)" stop-opacity=".84"/><stop offset="1" stop-color="var(--glass-b)" stop-opacity=".12"/></linearGradient><linearGradient id="hj-arc"><stop stop-color="var(--arc)" stop-opacity="0"/><stop offset=".6" stop-color="var(--arc)"/><stop offset="1" stop-color="var(--arc)" stop-opacity=".45"/></linearGradient></defs><g fill="none" stroke="var(--glass-edge)" opacity=".2"><path d="M130 66h340M99 115h371M70 164h400M154 251V13m64 239V13m63 239V13m64 239V13m64 239V13"/></g><g fill="url(#hj-plane)" stroke="var(--glass-edge)" stroke-opacity=".62"><path d="m185 108 173-76v173l-173 24Z"/><path d="m231 128 173-76v161l-173 19Z"/><path d="m278 147 173-76v150l-173 18Z"/></g><path d="M8 276Q264 108 490 239V276Z" fill="var(--hero-b)"/><path d="M8 276Q264 108 490 239" fill="none" stroke="url(#hj-arc)" stroke-width="2.4"/></svg><div class="eyebrow">第 ${a.id} 篇</div><h1>${esc(a.title)}</h1><div class="meta">${a.date} · ${esc(a.meta)}</div><div style="margin-top:12px"><label class="read-control">${checkbox(a).replace(/^<label[^>]*>|<\/label>$/g,'')}${completed(a.id)?'已读 · '+st.reads[a.id]:'标记为已读'}</label></div></section><article class="reader"><div class="bodytext">${r.html}</div><div class="reader-foot"><label class="read-control"><input type="checkbox" data-check="${a.id}" ${completed(a.id)?'checked':''}>${completed(a.id)?'已读 · '+st.reads[a.id]:'阅读完成，打卡 ✓'}</label><div class="tools">${older?`<button data-open="${older.id}">‹ 上一篇</button>`:''}${newer?`<button data-open="${newer.id}">下一篇 ›</button>`:''}</div></div></article><nav id="readerToc" class="toc" aria-label="章节目录"><strong>本文目录</strong><button type="button" class="toc-toggle" id="tocToggle" aria-controls="readerTocLinks" aria-expanded="false">本文目录 <span>⌄</span></button><div class="toc-links" id="readerTocLinks">${r.toc.map(h=>`<a href="#${h.id}" class="${h.lev===3?'sub':''}" data-section="${h.id}">${esc(h.title)}</a>`).join('')}</div><div class="toc-progress" id="readerTocProgress">阅读进度 0%</div></nav></div>`;mountCognition(a);mountStudyTools(a,r.toc);annoPaint();initReaderRail();$('tocToggle').onclick=()=>{const t=$('tocToggle'),expanded=t.closest('.toc').classList.toggle('expanded');t.setAttribute('aria-expanded',String(expanded));t.querySelector('span').textContent=expanded?'⌃':'⌄'};$('readerPrefs').onclick=openPrefs;$('downloadMd').onclick=()=>download(`daily_cognition_${a.id}.md`,a.markdown,'text/markdown');$('printArticle').onclick=()=>window.print();renderList();if(scroll)window.scrollTo(0,0)}
+function renderReader(scroll=true){annoHide();appSetView('reader');const a=articles.find(x=>x.id===current);if(!a){renderHome();return}const r=markdown(a.body),idx=articles.indexOf(a),older=articles[idx+1],newer=articles[idx-1];$('main').innerHTML=`<div class="page-top"><div class="tools"><button data-home>‹ 返回上一页</button><span class="muted small">第 ${a.id} 篇 / ${articles.length} 篇存档</span></div><div class="tools"><button type="button" id="tocRailToggle" aria-expanded="true" aria-controls="readerToc">收起目录</button><button id="readerPrefs">Aa 阅读设置</button><button id="downloadMd">下载 MD</button><button id="printArticle">打印 / PDF</button></div></div><div class="reading-layout"><section class="reader-cover"><svg class="horizon-art" viewBox="0 0 470 254" aria-hidden="true" focusable="false"><defs><linearGradient id="hj-plane" x2="1" y2="1"><stop stop-color="var(--glass-a)" stop-opacity=".84"/><stop offset="1" stop-color="var(--glass-b)" stop-opacity=".12"/></linearGradient><linearGradient id="hj-arc"><stop stop-color="var(--arc)" stop-opacity="0"/><stop offset=".6" stop-color="var(--arc)"/><stop offset="1" stop-color="var(--arc)" stop-opacity=".45"/></linearGradient></defs><g fill="none" stroke="var(--glass-edge)" opacity=".2"><path d="M130 66h340M99 115h371M70 164h400M154 251V13m64 239V13m63 239V13m64 239V13m64 239V13"/></g><g fill="url(#hj-plane)" stroke="var(--glass-edge)" stroke-opacity=".62"><path d="m185 108 173-76v173l-173 24Z"/><path d="m231 128 173-76v161l-173 19Z"/><path d="m278 147 173-76v150l-173 18Z"/></g><path d="M8 276Q264 108 490 239V276Z" fill="var(--hero-b)"/><path d="M8 276Q264 108 490 239" fill="none" stroke="url(#hj-arc)" stroke-width="2.4"/></svg><div class="eyebrow">第 ${a.id} 篇</div><h1>${esc(a.title)}</h1><div class="meta">${a.date} · ${esc(a.meta)}</div><div style="margin-top:12px"><label class="read-control">${checkbox(a).replace(/^<label[^>]*>|<\/label>$/g,'')}${completed(a.id)?'已读 · '+st.reads[a.id]:'标记为已读'}</label></div></section><article class="reader"><div class="bodytext">${r.html}</div><div class="reader-foot"><label class="read-control"><input type="checkbox" data-check="${a.id}" ${completed(a.id)?'checked':''}>${completed(a.id)?'已读 · '+st.reads[a.id]:'阅读完成，打卡 ✓'}</label><div class="tools">${older?`<button data-open="${older.id}">‹ 上一篇</button>`:''}${newer?`<button data-open="${newer.id}">下一篇 ›</button>`:''}</div></div></article><nav id="readerToc" class="toc" aria-label="章节目录"><strong>本文目录</strong><button type="button" class="toc-toggle" id="tocToggle" aria-controls="readerTocLinks" aria-expanded="false">本文目录 <span>⌄</span></button><div class="toc-links" id="readerTocLinks">${r.toc.map(h=>`<a href="#${h.id}" class="${h.lev===3?'sub':''}" data-section="${h.id}">${esc(h.title)}</a>`).join('')}</div><div class="toc-progress" id="readerTocProgress">阅读进度 0%</div></nav></div>`;mountCognition(a);mountStudyTools(a,r.toc);annoPaint();initReaderRail();$('tocToggle').onclick=()=>{const t=$('tocToggle'),expanded=t.closest('.toc').classList.toggle('expanded');t.setAttribute('aria-expanded',String(expanded));t.querySelector('span').textContent=expanded?'⌃':'⌄'};$('readerPrefs').onclick=openPrefs;$('downloadMd').onclick=()=>download(`daily_cognition_${a.id}.md`,a.markdown,'text/markdown');$('printArticle').onclick=()=>window.print();renderList();if(scroll)window.scrollTo(0,0)}
 function openArticle(id){if(!jnavReplay)posCapture();if(!articles.some(a=>a.id===id))return;jnavRecord(location.pathname+location.search+'#article-'+id);current=id;$('layout').classList.remove('show-list');$('mobileList').setAttribute('aria-expanded','false');renderReader();posReader(id)}
 function home(){if(!jnavReplay)posCapture();jnavRecord(location.pathname+location.search);renderHome();$('layout').classList.remove('show-list');$('mobileList').setAttribute('aria-expanded','false');window.scrollTo(0,0)}
 function download(name,text,type='application/json'){const url=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}function backup(){const notes={};for(const a of articles){try{const n=localStorage.getItem('cognition-note-v2-'+a.id);if(n)notes[a.id]=n}catch{}}download('cognition-backup-'+today()+'.json',JSON.stringify({version:1,reads:st.reads,notes,bookmarks:studyMarks,articles:articles.map(a=>({markdown:a.markdown})),theme:st.theme},null,2));toast('已导出文章与阅读记录')}
@@ -640,6 +644,7 @@ readerTray.className='reader-tray';
 readerTray.setAttribute('role','group');
 readerTray.setAttribute('aria-label','阅读工具');
 readerTray.innerHTML='<button type="button" data-tray="prefs"><span aria-hidden="true" class="reader-tray-aa">Aa</span>阅读设置</button><button type="button" data-tray="study">'+studyIcon+'<span>章节与书签</span></button>';
+readerTray.insertAdjacentHTML('beforeend','<button type="button" data-tray="select" aria-pressed="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 4H4v4m12-4h4v4M4 16v4h4m12-4v4h-4M8 10h8m-8 4h5"/></svg><span>选句</span></button>');
 readerTray.querySelector('[data-tray=prefs]').onclick=openPrefs;
 readerTray.querySelector('[data-tray=study]').onclick=()=>openStudyPanel('sections');
 appDock.prepend(readerTray);
@@ -788,7 +793,32 @@ const annoValid=m=>m&&typeof m.id==='string'&&/^\d{3,6}$/.test(m.article)&&['lin
 try{const a=JSON.parse(localStorage.getItem(ANNO_KEY)||'[]');if(Array.isArray(a))annotations=a.filter(annoValid).slice(0,600)}catch{}
 const annoBlocks=()=>Array.from(document.querySelectorAll('.reader .bodytext > :is(p,ul,ol,blockquote,pre)'));
 const annoToolbar=document.createElement('div');annoToolbar.className='anno-tools';annoToolbar.hidden=true;annoToolbar.setAttribute('role','group');annoToolbar.setAttribute('aria-label','选中文字标记');annoToolbar.innerHTML='<div class="anno-colors" role="group" aria-label="标记颜色">'+Object.entries(annoColors).map(([id,name])=>'<button type="button" class="anno-swatch" data-color="'+id+'" aria-label="'+name+'" aria-pressed="false"><i aria-hidden="true"></i></button>').join('')+'</div><div class="anno-actions"><button type="button" data-kind="line">划线</button><button type="button" data-kind="color">高亮</button><button type="button" data-copy>复制</button><button type="button" data-remove hidden>取消标记</button></div>';document.body.append(annoToolbar);
-function annoHide(){annoToolbar.hidden=true;annoSelection=null;annoTap=false;annoRect=null;touchClear()}
+const annoPickButton=readerTray.querySelector('[data-tray=select]');
+let annoPicking=false;
+function annoSetPick(on){
+ annoPicking=on;
+ document.documentElement.dataset.cogPick=String(on);
+ annoPickButton.setAttribute('aria-pressed',String(on));
+ annoPickButton.querySelector('span').textContent=on?'取消选句':'选句';
+}
+function annoHide(){annoToolbar.hidden=true;annoSelection=null;annoTap=false;annoRect=null;annoSetPick(false);touchClear()}
+annoPickButton.addEventListener('click',()=>{
+ if(appView!=='reader')return;
+ const wasPicking=annoPicking;
+ annoHide();window.getSelection()?.removeAllRanges();
+ if(wasPicking)return;
+ annoSetPick(true);toast('点一下正文里的句子，可划线、高亮或复制');
+});
+document.addEventListener('click',e=>{
+ if(!annoPicking||!touchZone(e.target)||annoToolbar.contains(e.target)||e.target.closest('.anno-handle'))return;
+ if(!e.detail&&!e.clientX&&!e.clientY)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ const p=touchPoint(e.clientX,e.clientY,e.target);
+ if(!p){toast('请点正文里的文字');return}
+ const r=touchWord(p);if(!r)return;
+ annoSetPick(false);
+ touchSetRange(r,null);
+},{capture:true});
 function annoPlace(rect){
  annoRect=rect;annoToolbar.hidden=false;
  annoToolbar.querySelector('[data-remove]').hidden=!annoSelection?.existing;
@@ -796,9 +826,10 @@ function annoPlace(rect){
  const w=annoToolbar.offsetWidth,room=innerWidth/2,half=Math.min(w/2,room-10);
  const center=Math.max(half+8,Math.min(innerWidth-half-8,(rect.left+rect.right)/2));
  const viewportBottom=window.visualViewport?visualViewport.offsetTop+visualViewport.height:innerHeight;
- const limit=viewportBottom-annoToolbar.offsetHeight-8;
+ const dockTop=appDock.getBoundingClientRect().top;
+ const limit=Math.min(viewportBottom,dockTop>0?dockTop:viewportBottom)-annoToolbar.offsetHeight-8;
  let top=rect.bottom+9;
- if(touchRange&&top>limit)top=Math.min(limit,rect.top-annoToolbar.offsetHeight-9);
+ if(touchRange&&top>limit)top=limit;
  annoToolbar.style.left=center+'px';annoToolbar.style.top=Math.max(8,top)+'px';
 }
 function annoShow(parts,rect,existing=null,fromTap=false){
@@ -830,6 +861,7 @@ function annoUpdate(){
  const r=s.getRangeAt(0);const blocks=annoBlocks();
  if(!blocks.some(b=>b.contains(r.startContainer))||!blocks.some(b=>b.contains(r.endContainer))||!r.toString().trim()||r.toString().length>2200){annoHide();return}
  const parts=annoPieces(r);if(!parts.length||parts.length>40){annoHide();return}
+ if((document.documentElement.dataset.touchReading==='true'||matchMedia('(pointer:coarse)').matches)&&!annoPicking){touchSetRange(r.cloneRange(),touchPress);return}
  const rect=r.getBoundingClientRect();
  if(rect.bottom<0||rect.top>innerHeight){annoHide();return}
  if(rect.bottom+115>innerHeight-75&&rect.height<innerHeight-210&&annoToolbar.hidden){annoAutoScroll=Date.now()+180;window.scrollBy({top:rect.bottom+190-innerHeight,behavior:'instant'});const after=r.getBoundingClientRect();annoShow(parts,after,annoMatch(parts));return}
@@ -874,7 +906,9 @@ document.addEventListener('click',e=>{
   const r=annoResolve(p,blocks);if(!r)continue;
   for(const box of r.getClientRects())if(e.clientX>=box.left-2&&e.clientX<=box.right+2&&e.clientY>=box.top-4&&e.clientY<=box.bottom+4){
    let rect=r.getBoundingClientRect();if(rect.bottom+190>innerHeight&&rect.height<innerHeight-210){annoAutoScroll=Date.now()+180;window.scrollBy({top:rect.bottom+190-innerHeight,behavior:'instant'});rect=r.getBoundingClientRect()}
-   annoShow(m.parts,rect,m,true);return;
+   if(document.documentElement.dataset.touchReading==='true'||matchMedia('(pointer:coarse)').matches)touchSetRange(r.cloneRange(),null);
+   else annoShow(m.parts,rect,m,true);
+   return;
   }
  }
  annoHide();
@@ -964,13 +998,13 @@ function touchClear(){
  touchOverlay?.replaceChildren();
 }
 function touchZone(t){return t instanceof Element&&t.closest('.reader .bodytext > :is(p,ul,ol,blockquote,pre)')&&!t.closest('a,button,input,textarea,select,summary')}
-function touchPoint(x,y){
+function touchPoint(x,y,target){
  const d=document;
  let n=d.caretPositionFromPoint?.(x,y),t=n?.offsetNode,o=n?.offset;
  if(t?.nodeType!==3||!touchZone(t.parentElement)){n=d.caretRangeFromPoint?.(x,y);t=n?.startContainer;o=n?.startOffset}
  if(t?.nodeType===3&&touchZone(t.parentElement))return {t,o:Math.min(o,t.length)};
  // Some Android WebViews return an element or null for user-select:none.
- const block=d.elementsFromPoint(x,y).find(touchZone)?.closest('.reader .bodytext > :is(p,ul,ol,blockquote,pre)');
+ const block=(d.elementsFromPoint(x,y).find(touchZone)||(touchZone(target)?target:null))?.closest('.reader .bodytext > :is(p,ul,ol,blockquote,pre)');
  if(!block)return null;
  const walker=d.createTreeWalker(block,NodeFilter.SHOW_TEXT), r=d.createRange();
  let best=null;
@@ -1007,31 +1041,37 @@ function touchDraw(){
  if(!touchRange)return;
  const boxes=[...touchRange.getClientRects()].filter(r=>r.width>0&&r.height>0);
  if(!boxes.length){annoHide();return}
- if(window.CSS?.highlights&&typeof Highlight==='function')CSS.highlights.set('cog-select',new Highlight(touchRange));
- else{
-  if(!touchOverlay){touchOverlay=document.createElement('div');touchOverlay.className='anno-selection-overlay';document.body.append(touchOverlay)}
-  touchOverlay.replaceChildren(...boxes.map(r=>{const w=document.createElement('i');w.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';return w}));
- }
- const first=boxes[0],last=boxes[boxes.length-1],rect=touchRange.getBoundingClientRect();
- for(const [i,b] of touchDots.entries()){
-  const q=i?last:first;b.hidden=q.bottom<0||q.bottom>innerHeight;b.style.left=Math.max(13,Math.min(innerWidth-13,i?q.right:q.left))+'px';b.style.top=q.bottom+'px';
- }
- const parts=annoPieces(touchRange);if(parts.length&&!touchDragging){
-  if(last.bottom<0||first.top>innerHeight){annoToolbar.hidden=true;return}
-  annoShow(parts,{left:last.left,right:last.right,top:first.top,bottom:last.bottom},annoMatch(parts));
- }else annoToolbar.hidden=true;
+ const first=boxes[0],last=boxes[boxes.length-1];
+ const parts=annoPieces(touchRange);
+ const topEdge=document.querySelector('header')?.getBoundingClientRect().bottom||0;
+ const bottomEdge=appDock.getBoundingClientRect().top||innerHeight;
+ if(parts.length&&!touchDragging&&last.bottom>=topEdge&&first.top<=bottomEdge)annoShow(parts,{left:last.left,right:last.right,top:first.top,bottom:last.bottom},annoMatch(parts));
+ else if(!annoToolbar.hidden)annoToolbar.hidden=true;
+ try{
+  if(window.CSS?.highlights&&typeof Highlight==='function')CSS.highlights.set('cog-select',new Highlight(touchRange));
+  else{
+   if(!touchOverlay){touchOverlay=document.createElement('div');touchOverlay.className='anno-selection-overlay';document.body.append(touchOverlay)}
+   touchOverlay.replaceChildren(...boxes.map(r=>{const w=document.createElement('i');w.style.cssText='left:'+r.left+'px;top:'+r.top+'px;width:'+r.width+'px;height:'+r.height+'px';return w}));
+  }
+  for(const [i,b] of touchDots.entries()){
+   const q=i?last:first;b.hidden=q.bottom<0||q.bottom>innerHeight;b.style.left=Math.max(13,Math.min(innerWidth-13,i?q.right:q.left))+'px';b.style.top=q.bottom+'px';
+  }
+ }catch(error){console.warn('可选的选区绘制未完成',error)}
 }
 function touchOpen(press){
  if(appView!=='reader'||!press||touchRange||press.moved)return;
  const sel=window.getSelection();
  const native=sel&&!sel.isCollapsed&&sel.rangeCount?sel.getRangeAt(0):null;
  const nativeOK=native&&touchZone(native.startContainer.parentElement)&&touchZone(native.endContainer.parentElement)&&native.toString().trim()&&native.toString().length<=2200;
- const point=nativeOK?null:touchPoint(press.x,press.y);
+ const point=nativeOK?null:touchPoint(press.x,press.y,press.target);
  const range=nativeOK?native.cloneRange():point&&touchWord(point);
  if(!range)return;
+ touchSetRange(range,press);
+}
+function touchSetRange(range,press){
  touchRange=range;touchSaved=press;
  touchSuppress=Date.now()+450;
- sel?.removeAllRanges();
+ window.getSelection()?.removeAllRanges();
  const rect=range.getBoundingClientRect(),dock=document.querySelector('.app-dock');
  const ceiling=Math.min(window.visualViewport?.height||innerHeight,dock?.getBoundingClientRect().top||innerHeight)-6;
  const extra=rect.bottom+114-ceiling;
@@ -1039,13 +1079,14 @@ function touchOpen(press){
  touchDraw();
 }
 function touchStart(e){
+ if(annoPicking)return;
  if(e.touches.length!==1){if(touchPress)clearTimeout(touchPress.timer);touchPress=null;return}
  if(!touchZone(e.target)||annoToolbar.contains(e.target)||e.target.closest('.anno-handle'))return;
  document.documentElement.dataset.touchReading='true';
  const {clientX:x,clientY:y,identifier:id}=e.changedTouches[0];
  const press={x,y,id,at:Date.now(),target:e.target,moved:false};
  if(touchPress)clearTimeout(touchPress.timer);
- if(touchRange){annoHide();touchSuppress=Date.now()+350}
+ if(touchRange){touchSuppress=0;return}
  press.timer=setTimeout(()=>touchOpen(press),350);
  touchPress=press;
 }
