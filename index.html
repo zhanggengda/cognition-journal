@@ -483,6 +483,22 @@ html.compact-reader .reader-prefs-panel::before{content:"";display:block;width:3
 html.compact-reader .reader-prefs-panel::backdrop{background:#0c122449}
 html.compact-reader .reader-prefs-panel .pref-preview{display:none}
 </style>
+<style id="theme-scrollbars">
+/* Native scrolling, with a restrained theme-aware visual treatment. */
+:root{--scroll-thumb:#b0bfd6;--scroll-hover:#8199bd;--scroll-active:#5578ad}
+html[data-theme="dark"]{--scroll-thumb:#344663;--scroll-hover:#526c96;--scroll-active:#7190c5}
+*{scrollbar-width:thin;scrollbar-color:var(--scroll-thumb) transparent}
+@supports selector(::-webkit-scrollbar){
+  *{scrollbar-width:auto;scrollbar-color:auto}
+  ::-webkit-scrollbar{width:8px;height:8px}
+  ::-webkit-scrollbar-track,::-webkit-scrollbar-corner{background:transparent}
+  ::-webkit-scrollbar-thumb{background:var(--scroll-thumb);border:2px solid transparent;background-clip:padding-box;border-radius:999px;min-height:32px}
+  ::-webkit-scrollbar-thumb:hover{background-color:var(--scroll-hover)}
+  ::-webkit-scrollbar-thumb:active{background-color:var(--scroll-active)}
+  ::-webkit-scrollbar-button{display:none;width:0;height:0}
+}
+@media(forced-colors:active){*{scrollbar-color:auto}}
+</style>
 </head><body><header><div class="brand"><div class="logo"><img src="./icons/mark-96.png" alt="" width="96" height="96" decoding="async"></div><div><strong>每日认知边界拓展</strong><div class="eyebrow">COGNITION JOURNAL</div></div></div><div class="head-actions"><button id="mobileList" class="mobile-list" aria-expanded="false">目录</button><button id="homeTop" class="hide-mobile">阅读首页</button><button id="theme" aria-label="切换主题">☾ 夜间</button><button id="importTop" class="primary">＋ 导入文章</button><button id="settingsTop" type="button" aria-label="设置" title="设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-5 1v4"/></svg></button></div><div class="reader-progress" aria-hidden="true"><i></i></div></header>
 <dialog id="settingsShelf" class="reader-pref-dialog" aria-labelledby="settingsShelfTitle"><div class="pref-head"><h2 id="settingsShelfTitle">设置</h2><button id="settingsShelfClose" type="button" aria-label="关闭设置">✕</button></div><div class="settings-shelf-tools"><button id="cloudHome" type="button">跨设备同步</button><button id="syncHome" type="button">同步文章</button><button id="backupHome" type="button">导出记录</button><button id="pwaInstall" type="button">添加到桌面</button></div></dialog>
 <div class="layout" id="layout"><aside><div class="side-sticky"><button class="nav active" id="homeNav"><span>◷　阅读总览</span><span>›</span></button><div class="side-label">文章书架 <span id="sideCount"></span></div><input id="search" type="search" placeholder="搜索标题、关键词" aria-label="搜索文章"><div style="margin-top:8px"><select id="filter" aria-label="阅读状态"><option value="all">全部文章</option><option value="unread">尚未阅读</option><option value="read">已读完成</option></select></div><div id="list" class="article-list"></div><details class="settings"><summary>数据与备份</summary><p>阅读记录保存在当前浏览器。换设备或清除缓存前请导出备份。</p><div class="tools"><button id="mobileImport" class="mobile-import">导入文章</button><button id="backup">导出备份</button><button id="restore">恢复备份</button><button id="sync">同步文章</button></div><p>本地版可批量导入每日 Markdown；在线部署后自动检查同目录 articles.json。</p></details><div class="side-foot" id="sideStatus"></div></div></aside><main id="main" class="main"></main></div><input hidden type="file" id="importInput" accept=".md,.markdown,text/markdown,text/plain" multiple><input hidden type="file" id="restoreInput" accept=".json,application/json"><div id="toast" class="toast" role="status" hidden></div>
