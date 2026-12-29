@@ -642,6 +642,58 @@ html.compact-reader .reader-rail>.reader-directory>strong,html.compact-reader .r
 html.compact-reader .reading-layout.reader-focus .toc.reader-rail{display:grid}
 @media(prefers-reduced-motion:reduce){.reader-rail .toc-progress-track i{transition:none}}
 @media print{.reading-layout .toc.reader-rail{display:none!important}}
+</style><style>
+/* Compact two-column calendar inspired by the approved reference.
+   Right-side cards share the page scroll instead of trapping their own scroll. */
+html:not(.compact-reader) .reading-layout .toc.reader-rail{position:static;top:auto;align-self:start;max-height:none;height:auto;overflow:visible;scrollbar-width:none}
+.reader-rail>.reader-heat{padding:13px 13px 11px}
+.reader-rail>.reader-heat summary{padding-bottom:9px;border-bottom:1px solid var(--line);min-height:0;gap:5px;font-weight:750}
+.reader-rail>.reader-heat:not([open]) summary{padding-bottom:0;border-bottom:0}
+.reader-rail>.reader-heat summary::after{font-size:10px;color:var(--muted)}
+.reader-rail .reader-heat-summary{font-size:10px;font-weight:550}
+.rh-compact-body{display:grid;grid-template-columns:minmax(49px,.73fr) minmax(0,1.55fr);gap:9px;align-items:center;margin:10px 0 8px}
+.rh-date-block{min-width:0;text-align:center;border-right:1px solid var(--line);padding:6px 8px 6px 0;align-self:stretch;display:flex;flex-direction:column;justify-content:center}
+.rh-day-number{font-size:clamp(30px,3vw,43px);line-height:1.02;letter-spacing:-2px;font-weight:770;font-variant-numeric:tabular-nums;color:var(--ink)}
+.rh-date-label{color:var(--muted);font-size:10px;line-height:1.4;margin-top:2px;white-space:nowrap}
+.rh-duration{font-size:10px;color:var(--muted);line-height:1.45;white-space:nowrap;margin-top:4px;font-weight:500}
+.rh-duration.rh-has-time{color:var(--accent);font-weight:750}
+.reader-rail .rh-dot-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;align-self:center;min-width:0}
+.reader-rail .rh-dot-grid .rh-dow{font-size:9px;line-height:1.2;padding:0 0 2px}
+.reader-rail .rh-dot-grid button,.reader-rail .rh-dot-grid .rh-empty{min-width:0;min-height:0;max-height:25px;aspect-ratio:1;width:100%;padding:0;position:relative;display:grid;place-items:center;border:0;background:transparent;border-radius:50%;box-shadow:none;line-height:1}
+.reader-rail .rh-dot-grid button .rh-dot{width:clamp(5px,0.6vw,9px);height:clamp(5px,0.6vw,9px);border-radius:50%;display:block;border:1px solid transparent;transition:transform .16s ease,background .16s ease}
+.reader-rail .rh-dot-grid button.rh-0 .rh-dot{width:5px;height:5px;border-radius:1px;transform:rotate(45deg);background:transparent;border:1px solid var(--muted);opacity:.55}
+.reader-rail .rh-dot-grid button.rh-1 .rh-dot{background:var(--read-heat-1)}
+.reader-rail .rh-dot-grid button.rh-2 .rh-dot{background:var(--read-heat-2)}
+.reader-rail .rh-dot-grid button.rh-3 .rh-dot{background:var(--read-heat-3)}
+.reader-rail .rh-dot-grid button.rh-4 .rh-dot{background:var(--read-heat-4)}
+.reader-rail .rh-dot-grid button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--accent);background:var(--soft)}
+.reader-rail .rh-dot-grid button.rh-today:not([aria-pressed=true]){box-shadow:inset 0 0 0 1px var(--line)}
+.reader-rail .rh-dot-grid button:not(:disabled):hover{transform:none;background:var(--hover);box-shadow:inset 0 0 0 1px var(--accent)}
+.reader-rail .rh-dot-grid button:disabled{opacity:.3}
+.reader-rail .rh-dot-grid button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.rh-compact-footer{display:flex;justify-content:space-between;align-items:center;gap:4px;min-width:0;padding-top:3px}
+.rh-compact-legend{display:flex;align-items:center;gap:3px;font-size:9px;white-space:nowrap;color:var(--muted);min-width:0}
+.rh-compact-legend i{width:6px;height:6px;display:inline-block;border-radius:50%;flex:none}
+.rh-compact-legend .rh-legend-empty{width:5px;height:5px;border:1px solid var(--muted);opacity:.7;border-radius:1px;transform:rotate(45deg)}
+.rh-compact-legend .rh-legend-active{background:var(--read-heat-2)}
+.rh-compact-legend .rh-legend-deep{background:var(--read-heat-4)}
+.rh-year-nav{display:flex;align-items:center;gap:2px;font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.rh-year-nav button{min-height:26px;min-width:22px;border:0;padding:0 3px;border-radius:6px;font-size:17px;line-height:1;color:var(--accent)}
+.rh-year-nav button:disabled{opacity:.32;cursor:default}
+#nbReader svg{stroke:currentColor;stroke-width:1.65;stroke-linecap:round;fill:none}
+@media screen and (min-width:1480px){.reader-rail>.reader-heat{padding:15px 15px 13px}.rh-compact-body{gap:12px;margin:12px 0 8px}.rh-day-number{font-size:46px}.rh-date-label,.rh-duration{font-size:11px}.reader-rail .rh-dot-grid{gap:3px}.reader-rail .rh-dot-grid .rh-dow{font-size:10px}.rh-compact-legend,.rh-year-nav{font-size:11px;gap:4px}}
+html.compact-reader .reader-rail>.reader-heat{padding:11px 13px}
+html.compact-reader .rh-compact-body{grid-template-columns:minmax(58px,.72fr) minmax(0,1.65fr);gap:13px;margin:12px 0 8px}
+html.compact-reader .rh-day-number{font-size:clamp(40px,10vw,52px)}
+html.compact-reader .rh-date-label,html.compact-reader .rh-duration{font-size:12px}
+html.compact-reader .reader-rail .rh-dot-grid{max-width:240px;justify-self:stretch;gap:3px}
+html.compact-reader .reader-rail .rh-dot-grid button,html.compact-reader .reader-rail .rh-dot-grid .rh-empty{max-height:33px;min-height:20px}
+html.compact-reader .reader-rail .rh-dot-grid button .rh-dot{width:10px;height:10px}
+html.compact-reader .reader-rail .rh-dot-grid button.rh-0 .rh-dot{width:6px;height:6px}
+html.compact-reader .reader-rail .rh-dot-grid .rh-dow{font-size:11px}
+html.compact-reader .rh-year-nav button{min-width:34px;min-height:36px}
+html.compact-reader .rh-compact-legend,html.compact-reader .rh-year-nav{font-size:12px}
+@media(prefers-reduced-motion:reduce){.reader-rail .rh-dot-grid button .rh-dot{transition:none}}
 </style></head><body><header><div class="brand"><div class="logo"><img src="./icons/mark-96.png" alt="" width="96" height="96" decoding="async"></div><div><strong>每日认知边界拓展</strong><div class="eyebrow">COGNITION JOURNAL</div></div></div><div class="head-actions"><button id="mobileList" class="mobile-list" aria-expanded="false">目录</button><button id="homeTop" class="hide-mobile">阅读首页</button><button id="theme" aria-label="切换主题">☾ 夜间</button><button id="importTop" class="primary">＋ 导入文章</button><button id="settingsTop" type="button" aria-label="设置" title="设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-5 1v4"/></svg></button></div><div class="reader-progress" aria-hidden="true"><i></i></div></header>
 <dialog id="settingsShelf" class="reader-pref-dialog" aria-labelledby="settingsShelfTitle"><div class="pref-head"><h2 id="settingsShelfTitle">设置</h2><button id="settingsShelfClose" type="button" aria-label="关闭设置">✕</button></div><div class="settings-shelf-tools"><button id="cloudHome" type="button">跨设备同步</button><button id="syncHome" type="button">同步文章</button><button id="backupHome" type="button">导出记录</button><button id="pwaInstall" type="button">添加到桌面</button></div></dialog>
 <div class="layout" id="layout"><aside><div class="side-sticky"><button class="nav active" id="homeNav"><span>◷　阅读总览</span><span>›</span></button><button type="button" class="nav" id="nbNav"><span>▤　我的笔记</span><span>›</span></button><div class="side-label">文章书架 <span id="sideCount"></span></div><input id="search" type="search" placeholder="搜索标题、关键词" aria-label="搜索文章"><div style="margin-top:8px"><select id="filter" aria-label="阅读状态"><option value="all">全部文章</option><option value="unread">尚未阅读</option><option value="read">已读完成</option></select></div><div id="list" class="article-list"></div><details class="settings"><summary>数据与备份</summary><p>阅读记录保存在当前浏览器。换设备或清除缓存前请导出备份。</p><div class="tools"><button id="mobileImport" class="mobile-import">导入文章</button><button id="backup">导出备份</button><button id="restore">恢复备份</button><button id="sync">同步文章</button></div><p>本地版可批量导入每日 Markdown；在线部署后自动检查同目录 articles.json。</p></details><div class="side-foot" id="sideStatus"></div></div></aside><main id="main" class="main"></main></div><input hidden type="file" id="importInput" accept=".md,.markdown,text/markdown,text/plain" multiple><input hidden type="file" id="restoreInput" accept=".json,application/json"><div id="toast" class="toast" role="status" hidden></div>
@@ -1572,23 +1624,22 @@ function readerHeatDates(){
  return {start,end,leading,count,todayKey:today()};
 }
 function readerHeatContent(){
- const {start,end,leading,count,todayKey}=readerHeatDates(),history=durationLoad(),prefix=fmt(start).slice(0,7);
- const days=Object.keys(history).filter(k=>k.startsWith(prefix)),total=days.reduce((acc,k)=>acc+dayDuration(history,k),0);
+ const {start,end,leading,count,todayKey}=readerHeatDates(),history=durationLoad();
  let cells=['一','二','三','四','五','六','日'].map(x=>'<span class="rh-dow" aria-hidden="true">'+x+'</span>').join('');
  for(let i=0;i<count;i++){
   const d=add(start,i-leading),key=fmt(d);
   if(d<start||d>end){cells+='<span class="rh-empty" aria-hidden="true"></span>';continue}
-  const ms=dayDuration(history,key),level=durationLevel(ms), label=key+' · '+(ms?durationLabel(ms):'无计时记录');
-  cells+='<button type="button" class="rh-'+level+(key===todayKey?' rh-today':'')+'" data-rh-day="'+key+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+String(key===railDay)+'" '+(key>todayKey?'disabled':'')+'>'+d.getDate()+'</button>';
+  const ms=dayDuration(history,key),level=durationLevel(ms),label=key+' · '+(ms?durationLabel(ms):'无计时记录'),future=key>todayKey;
+  cells+='<button type="button" class="rh-'+level+(key===todayKey?' rh-today':'')+'" data-rh-day="'+key+'" data-rh-number="'+d.getDate()+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+String(key===railDay)+'" '+(key===todayKey?'aria-current="date" ':'')+(future?'disabled':'')+'><span class="rh-dot" aria-hidden="true"></span></button>';
  }
- const label=String(start.getFullYear())+' 年 '+(start.getMonth()+1)+' 月';
- return '<div class="reader-heat-month"><button type="button" data-rh-shift="-1" aria-label="阅读记录上一月">‹</button><b>'+label+'</b><button type="button" data-rh-shift="1" aria-label="阅读记录下一月" '+(start>=startMonth(new Date())?'disabled':'')+'>›</button></div><div class="reader-heat-grid">'+cells+'</div><div class="heat-legend" aria-label="阅读时长由少到多"><span>少</span>'+[0,1,2,3,4].map(n=>'<i class="heat-swatch heat-'+n+'" aria-hidden="true"></i>').join('')+'<span>多</span></div><div class="reader-heat-detail"><span id="rhSelectedDate">'+railDay.slice(5).replace('-','月')+'日 · 阅读时长</span><b>'+ (dayDuration(history,railDay)?durationLabel(dayDuration(history,railDay)):'暂无记录')+'</b></div>';
+ const ms=dayDuration(history,railDay),selected=parseDay(railDay),dateLabel=(selected.getMonth()+1)+'月'+selected.getDate()+'日',yearLabel=String(start.getFullYear());
+ return '<div class="rh-compact-body"><div class="rh-date-block" aria-live="polite"><div class="rh-day-number">'+String(selected.getDate()).padStart(2,'0')+'</div><div class="rh-date-label" id="rhSelectedDate">'+dateLabel+'</div><div class="rh-duration '+(ms?'rh-has-time':'')+'">'+(ms?durationLabel(ms,true):'暂无记录')+'</div></div><div class="reader-heat-grid rh-dot-grid" role="group" aria-label="'+start.getFullYear()+'年'+(start.getMonth()+1)+'月阅读日期">'+cells+'</div></div><div class="rh-compact-footer"><div class="rh-compact-legend" aria-label="空心代表没有阅读时长，蓝色越深阅读越久"><i class="rh-legend-empty" aria-hidden="true"></i><span>无</span><i class="rh-legend-active" aria-hidden="true"></i><span>少</span><i class="rh-legend-deep" aria-hidden="true"></i><span>多</span></div><div class="rh-year-nav"><button type="button" data-rh-shift="-1" aria-label="阅读记录上一月" title="上一月">‹</button><span>'+yearLabel+'</span><button type="button" data-rh-shift="1" aria-label="阅读记录下一月" title="下一月" '+(start>=startMonth(new Date())?'disabled':'')+'>›</button></div></div>';
 }
 function readerHeatRefresh(force=false){
  const panel=$('readerHeat'),body=$('readerHeatBody');if(!panel||!body)return;
  if(!railMonth||!railDay){railMonth=startMonth(new Date());railDay=today()}
  const history=durationLoad(),monthKey=fmt(railMonth).slice(0,7),total=Object.keys(history).filter(k=>k.startsWith(monthKey)).reduce((n,k)=>n+dayDuration(history,k),0);
- const top=$('readerHeatSummary');if(top)top.textContent='合计 '+durationLabel(total,true);
+ const top=$('readerHeatSummary');if(top){const active=Object.keys(history).filter(k=>k.startsWith(monthKey)&&dayDuration(history,k)>0).length;top.textContent=(railMonth.getMonth()+1)+'月 · '+durationLabel(total,true);top.title='本月阅读 '+active+' 天，累计 '+durationLabel(total)}
  const html=readerHeatContent();if(force||body.dataset.last!==html){
   const prior=document.activeElement,focusDay=body.contains(prior)?prior.dataset.rhDay:null,focusShift=body.contains(prior)?prior.dataset.rhShift:null;
   body.innerHTML=html;body.dataset.last=html;
