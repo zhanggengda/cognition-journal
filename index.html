@@ -859,7 +859,7 @@ document.body.append(appDock);
 function appSetView(view){if(view!=='reader')readingTimerView(null);appView=view;document.documentElement.dataset.appView=view;$('nbNav').classList.toggle('active',view==='notes');$('homeNav').classList.toggle('active',view==='home');const active=view==='reader'?'articles':view;appDock.querySelectorAll('[data-app-tab]').forEach(b=>{if(b.dataset.appTab===active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});studyFab.hidden=view!=='reader';prefFab.hidden=view!=='reader';updateMailBadge()}
 function updateMailBadge(){const n=appReviews.filter(r=>!appMailRead.has(r.reflection_id)).length,b=appDock.querySelector('.dock-count');b.hidden=!n;b.textContent=n>99?'99+':String(n);appDock.querySelector('[data-app-tab=inbox]').setAttribute('aria-label',n?'回信，'+n+'封未读':'回信')}
 function closeAppSidebar(){$('layout').classList.remove('show-list');$('mobileList').setAttribute('aria-expanded','false');if(studyDialog.open)studyDialog.close()}
-function appGo(tab){annoHide();if(!jnavReplay)posCapture();if(tab==='home'){home();return}jnavRecord(location.pathname+location.search+'#'+tab);current=null;appMailDetail=null;closeAppSidebar();appSetView(tab);appRenderAux();window.scrollTo(0,0);if(tab==='inbox')refreshAppMail(true)}
+function appGo(tab){annoHide();if(!jnavReplay)posCapture();if(tab==='home'){home();return}jnavRecord(location.pathname+location.search+'#'+tab);current=null;appMailDetail=null;closeAppSidebar();appSetView(tab);renderList();appRenderAux();window.scrollTo(0,0);if(tab==='inbox')refreshAppMail(true)}
 appDock.querySelectorAll('[data-app-tab]').forEach(b=>b.onclick=()=>appGo(b.dataset.appTab));
 function appRenderAux(){if(appView==='articles')renderAppArticles();else if(appView==='bookmarks')renderAppBookmarks();else if(appView==='inbox')renderAppMail();else if(appView==='notes')renderNotebook()}
 function appEmpty(icon,title,body){return '<div class="app-empty">'+APP_ICONS[icon]+'<strong>'+esc(title)+'</strong>'+esc(body)+'</div>'}
@@ -1610,7 +1610,7 @@ function nbNew(article='',quote='',body='',title=''){
  if(!nbWrite([n,...nbLoad()]))return;
  nbSelected=n.id;nbEdit=true;nbPreview=false;nbQuery='';nbFilter='all';nbTag='';
  if(appView!=='notes')appGo('notes');else renderNotebook();
- $('nbTitle')?.focus();
+ $('nbTitle')?.focus({preventScroll:true});
 }
 function nbArt(n){return articles.find(a=>a.id===n.article)}
 function nbName(n){return n.title.trim()||n.body.trim().split('\n')[0].slice(0,40)||'无标题笔记'}
