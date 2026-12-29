@@ -423,6 +423,39 @@ html[data-touch-reading=true] .reader .bodytext > :is(p,ul,ol,blockquote,pre){us
 .anno-selection-overlay{pointer-events:none}.anno-selection-overlay i{position:fixed;background:#608dd15e;pointer-events:none}
 
 /* Active reading history: dates represent reading, never publication. */
+
+/* Compact, live reading-time heatmap above the article outline. */
+.reader-heat{margin:0 0 12px;padding:0 0 12px;border-bottom:1px solid var(--line);min-width:0}
+.reader-heat summary{display:flex;align-items:center;justify-content:space-between;gap:5px;min-height:29px;cursor:pointer;list-style:none;font-size:13px;font-weight:750;color:var(--ink)}
+.reader-heat summary::-webkit-details-marker{display:none}
+.reader-heat summary::after{content:'⌄';font-size:13px;color:var(--muted);transition:transform .16s ease}
+.reader-heat[open] summary::after{transform:rotate(180deg)}
+.reader-heat-summary{margin-left:auto;font-size:10px;white-space:nowrap;font-weight:500;color:var(--muted);font-variant-numeric:tabular-nums}
+.reader-heat-month{display:grid;grid-template-columns:26px minmax(0,1fr) 26px;align-items:center;gap:4px;margin:7px 0 6px;text-align:center}
+.reader-heat-month button{padding:0;min-width:0;min-height:26px;border-radius:7px;font-size:16px;line-height:1;background:var(--bg);border:1px solid var(--line);color:var(--ink)}
+.reader-heat-month button:disabled{opacity:.35;cursor:default}
+.reader-heat-month b{font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:650}
+.reader-heat-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px}
+.reader-heat-grid .rh-dow{color:var(--muted);font-size:10px;text-align:center;padding:0 0 2px}
+.reader-heat-grid button,.reader-heat-grid .rh-empty{width:100%;aspect-ratio:1;min-width:0;min-height:0;padding:0;display:grid;place-items:center;border-radius:5px;border:1px solid transparent;font-size:10px;font-weight:550;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;background:transparent;transition:background .18s ease,box-shadow .18s ease,transform .15s ease}
+.reader-heat-grid button.rh-1{background:var(--read-heat-1)}.reader-heat-grid button.rh-2{background:var(--read-heat-2)}.reader-heat-grid button.rh-3{background:var(--read-heat-3)}.reader-heat-grid button.rh-4{background:var(--read-heat-4);color:#fff}
+html[data-theme=dark] .reader-heat-grid button.rh-4{color:#101a31}
+.reader-heat-grid button[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--accent)}
+.reader-heat-grid button.rh-today{border-color:var(--accent)}
+.reader-heat-grid button:not(:disabled):hover{transform:scale(1.06);box-shadow:inset 0 0 0 1.4px var(--accent)}
+.reader-heat-grid button:focus-visible,.reader-heat-month button:focus-visible,.reader-heat summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.reader-heat-grid button:disabled{opacity:.32;cursor:default}
+.reader-heat .heat-legend{justify-content:flex-end;gap:4px;margin:8px 0 5px;font-size:10px}
+.reader-heat .heat-swatch{width:10px;height:10px;border-radius:3px}
+.reader-heat-detail{margin-top:6px;border-top:1px solid var(--line);padding-top:8px;display:flex;justify-content:space-between;align-items:baseline;gap:5px;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.reader-heat-detail b{font-size:12px;color:var(--accent);white-space:nowrap}
+html.compact-reader .reader-heat{margin:0;padding:8px 13px;border-bottom:1px solid var(--line)}
+html.compact-reader .reader-heat summary{min-height:38px;font-size:14px}
+html.compact-reader .reader-heat-grid button,html.compact-reader .reader-heat-grid .rh-empty{max-height:44px;min-height:34px;font-size:13px}
+html.compact-reader .reader-heat-month button{min-height:36px;font-size:19px}
+@media(prefers-reduced-motion:reduce){.reader-heat-grid button,.reader-heat summary::after{transition:none;transform:none}}
+@media print{.reader-heat{display:none!important}}
+
 :root{--read-heat-1:#dce7ff;--read-heat-2:#b4c9fb;--read-heat-3:#819fed;--read-heat-4:#4365c8;--read-heat-ink:#14284f}
 html[data-theme=dark]{--read-heat-1:#253a65;--read-heat-2:#35548c;--read-heat-3:#5277c2;--read-heat-4:#7398ec;--read-heat-ink:#e8f0ff}
 .day.heat-day{border-radius:8px;transition:background .16s ease,box-shadow .16s ease,transform .16s ease;position:relative;min-width:0}
@@ -633,7 +666,7 @@ function initReaderRail(){
 }
 window.addEventListener('scroll',queueReaderRail,{passive:true});
 window.addEventListener('resize',queueReaderRail,{passive:true});
-function renderReader(scroll=true){annoHide();appSetView('reader');const a=articles.find(x=>x.id===current);if(!a){renderHome();return}const r=markdown(a.body),idx=articles.indexOf(a),older=articles[idx+1],newer=articles[idx-1];$('main').innerHTML=`<div class="page-top reader-actions"><div class="tools"><button class="ra-button" data-home>${readingAction('back','返回上一页')}</button><span class="muted small">第 ${a.id} 篇 / ${articles.length} 篇存档</span></div><div class="tools"><button class="ra-button" type="button" id="tocRailToggle" aria-expanded="true" aria-controls="readerToc">${readingAction('toc','收起目录')}</button><button class="ra-button" id="readerPrefs">${readingAction('settings','阅读设置')}</button><div class="export-wrap" id="exportWrap"><button class="ra-button" id="readerExport" type="button" aria-expanded="false" aria-controls="exportPopover">${readingAction('download','导出')}<span class="export-caret" aria-hidden="true">⌄</span></button><div class="export-popover" id="exportPopover" hidden><button type="button" id="downloadMd">${readingAction('download','下载 MD')}</button><button type="button" id="printArticle">${readingAction('print','打印 / PDF')}</button></div></div></div></div><div class="reading-layout"><section class="reader-cover"><svg class="horizon-art" viewBox="0 0 470 254" aria-hidden="true" focusable="false"><defs><linearGradient id="hj-plane" x2="1" y2="1"><stop stop-color="var(--glass-a)" stop-opacity=".84"/><stop offset="1" stop-color="var(--glass-b)" stop-opacity=".12"/></linearGradient><linearGradient id="hj-arc"><stop stop-color="var(--arc)" stop-opacity="0"/><stop offset=".6" stop-color="var(--arc)"/><stop offset="1" stop-color="var(--arc)" stop-opacity=".45"/></linearGradient></defs><g fill="none" stroke="var(--glass-edge)" opacity=".2"><path d="M130 66h340M99 115h371M70 164h400M154 251V13m64 239V13m63 239V13m64 239V13m64 239V13"/></g><g fill="url(#hj-plane)" stroke="var(--glass-edge)" stroke-opacity=".62"><path d="m185 108 173-76v173l-173 24Z"/><path d="m231 128 173-76v161l-173 19Z"/><path d="m278 147 173-76v150l-173 18Z"/></g><path d="M8 276Q264 108 490 239V276Z" fill="var(--hero-b)"/><path d="M8 276Q264 108 490 239" fill="none" stroke="url(#hj-arc)" stroke-width="2.4"/></svg><div class="eyebrow">第 ${a.id} 篇</div><h1>${esc(a.title)}</h1><div class="meta">${a.date} · ${esc(a.meta)}</div><div style="margin-top:12px"><label class="read-control">${checkbox(a).replace(/^<label[^>]*>|<\/label>$/g,'')}${completed(a.id)?'已读 · '+st.reads[a.id]:'标记为已读'}</label></div></section><article class="reader"><div class="bodytext">${r.html}</div><div class="reader-foot"><label class="read-control"><input type="checkbox" data-check="${a.id}" ${completed(a.id)?'checked':''}>${completed(a.id)?'已读 · '+st.reads[a.id]:'阅读完成，打卡 ✓'}</label><div class="tools">${older?`<button data-open="${older.id}">‹ 上一篇</button>`:''}${newer?`<button data-open="${newer.id}">下一篇 ›</button>`:''}</div></div></article><nav id="readerToc" class="toc" aria-label="章节目录"><strong>本文目录</strong><button type="button" class="toc-toggle" id="tocToggle" aria-controls="readerTocLinks" aria-expanded="false">本文目录 <span>⌄</span></button><div class="toc-links" id="readerTocLinks">${r.toc.map(h=>`<a href="#${h.id}" class="${h.lev===3?'sub':''}" data-section="${h.id}">${esc(h.title)}</a>`).join('')}</div><div class="toc-progress" id="readerTocProgress">阅读进度 0%</div></nav></div>`;mountCognition(a);mountStudyTools(a,r.toc);annoPaint();initReaderRail();$('tocToggle').onclick=()=>{const t=$('tocToggle'),expanded=t.closest('.toc').classList.toggle('expanded');t.setAttribute('aria-expanded',String(expanded));t.querySelector('span').textContent=expanded?'⌃':'⌄'};$('readerPrefs').onclick=openPrefs;bindReaderExport(a);readingTimerView(a.id);renderList();if(scroll)window.scrollTo(0,0)}
+function renderReader(scroll=true){annoHide();appSetView('reader');const a=articles.find(x=>x.id===current);if(!a){renderHome();return}const r=markdown(a.body),idx=articles.indexOf(a),older=articles[idx+1],newer=articles[idx-1];$('main').innerHTML=`<div class="page-top reader-actions"><div class="tools"><button class="ra-button" data-home>${readingAction('back','返回上一页')}</button><span class="muted small">第 ${a.id} 篇 / ${articles.length} 篇存档</span></div><div class="tools"><button class="ra-button" type="button" id="tocRailToggle" aria-expanded="true" aria-controls="readerToc">${readingAction('toc','收起目录')}</button><button class="ra-button" id="readerPrefs">${readingAction('settings','阅读设置')}</button><div class="export-wrap" id="exportWrap"><button class="ra-button" id="readerExport" type="button" aria-expanded="false" aria-controls="exportPopover">${readingAction('download','导出')}<span class="export-caret" aria-hidden="true">⌄</span></button><div class="export-popover" id="exportPopover" hidden><button type="button" id="downloadMd">${readingAction('download','下载 MD')}</button><button type="button" id="printArticle">${readingAction('print','打印 / PDF')}</button></div></div></div></div><div class="reading-layout"><section class="reader-cover"><svg class="horizon-art" viewBox="0 0 470 254" aria-hidden="true" focusable="false"><defs><linearGradient id="hj-plane" x2="1" y2="1"><stop stop-color="var(--glass-a)" stop-opacity=".84"/><stop offset="1" stop-color="var(--glass-b)" stop-opacity=".12"/></linearGradient><linearGradient id="hj-arc"><stop stop-color="var(--arc)" stop-opacity="0"/><stop offset=".6" stop-color="var(--arc)"/><stop offset="1" stop-color="var(--arc)" stop-opacity=".45"/></linearGradient></defs><g fill="none" stroke="var(--glass-edge)" opacity=".2"><path d="M130 66h340M99 115h371M70 164h400M154 251V13m64 239V13m63 239V13m64 239V13m64 239V13"/></g><g fill="url(#hj-plane)" stroke="var(--glass-edge)" stroke-opacity=".62"><path d="m185 108 173-76v173l-173 24Z"/><path d="m231 128 173-76v161l-173 19Z"/><path d="m278 147 173-76v150l-173 18Z"/></g><path d="M8 276Q264 108 490 239V276Z" fill="var(--hero-b)"/><path d="M8 276Q264 108 490 239" fill="none" stroke="url(#hj-arc)" stroke-width="2.4"/></svg><div class="eyebrow">第 ${a.id} 篇</div><h1>${esc(a.title)}</h1><div class="meta">${a.date} · ${esc(a.meta)}</div><div style="margin-top:12px"><label class="read-control">${checkbox(a).replace(/^<label[^>]*>|<\/label>$/g,'')}${completed(a.id)?'已读 · '+st.reads[a.id]:'标记为已读'}</label></div></section><article class="reader"><div class="bodytext">${r.html}</div><div class="reader-foot"><label class="read-control"><input type="checkbox" data-check="${a.id}" ${completed(a.id)?'checked':''}>${completed(a.id)?'已读 · '+st.reads[a.id]:'阅读完成，打卡 ✓'}</label><div class="tools">${older?`<button data-open="${older.id}">‹ 上一篇</button>`:''}${newer?`<button data-open="${newer.id}">下一篇 ›</button>`:''}</div></div></article><nav id="readerToc" class="toc" aria-label="阅读记录和章节目录"><details id="readerHeat" class="reader-heat" ${document.documentElement.classList.contains("compact-reader")?"":"open"}><summary>阅读记录 <span class="reader-heat-summary" id="readerHeatSummary"></span></summary><div id="readerHeatBody"></div></details><strong>本文目录</strong><button type="button" class="toc-toggle" id="tocToggle" aria-controls="readerTocLinks" aria-expanded="false">本文目录 <span>⌄</span></button><div class="toc-links" id="readerTocLinks">${r.toc.map(h=>`<a href="#${h.id}" class="${h.lev===3?'sub':''}" data-section="${h.id}">${esc(h.title)}</a>`).join('')}</div><div class="toc-progress" id="readerTocProgress">阅读进度 0%</div></nav></div>`;mountCognition(a);mountStudyTools(a,r.toc);annoPaint();initReaderRail();$('tocToggle').onclick=()=>{const t=$('tocToggle'),expanded=t.closest('.toc').classList.toggle('expanded');t.setAttribute('aria-expanded',String(expanded));t.querySelector('span').textContent=expanded?'⌃':'⌄'};$('readerPrefs').onclick=openPrefs;bindReaderExport(a);readingTimerView(a.id);initReaderHeat();renderList();if(scroll)window.scrollTo(0,0)}
 function openArticle(id){if(!jnavReplay)posCapture();if(!articles.some(a=>a.id===id))return;jnavRecord(location.pathname+location.search+'#article-'+id);current=id;$('layout').classList.remove('show-list');$('mobileList').setAttribute('aria-expanded','false');renderReader();posReader(id)}
 function home(){if(!jnavReplay)posCapture();jnavRecord(location.pathname+location.search);renderHome();$('layout').classList.remove('show-list');$('mobileList').setAttribute('aria-expanded','false');window.scrollTo(0,0)}
 function download(name,text,type='application/json'){const url=URL.createObjectURL(new Blob([text],{type:type+';charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}function backup(){const notes={};for(const a of articles){try{const n=localStorage.getItem('cognition-note-v2-'+a.id);if(n)notes[a.id]=n}catch{}}download('cognition-backup-'+today()+'.json',JSON.stringify({version:1,reads:st.reads,readingDuration:durationLoad(),notes,bookmarks:studyMarks,articles:articles.map(a=>({markdown:a.markdown})),theme:st.theme},null,2));toast('已导出文章与阅读记录')}
@@ -1456,7 +1489,49 @@ window.addEventListener('focus',()=>readingRefresh(true));
 window.addEventListener('pagehide',()=>{readingFlush();timingEligible=false;readingRelease()});
 window.addEventListener('pageshow',()=>readingRefresh(true));
 window.addEventListener('storage',e=>{if(e.key===DURATION_KEY&&appView==='home'){const old=document.querySelector('.reading-history');if(old)old.outerHTML=calendar()}});
-setInterval(()=>readingRefresh(),READ_TICK);
+setInterval(()=>{readingRefresh();if(appView==='reader')readerHeatRefresh()},READ_TICK);
+
+/* Reader-side calendar shares the existing local duration history; it never navigates issue dates. */
+let railMonth=null,railDay=null;
+function readerHeatDates(){
+ const nowDate=new Date(),selected=railMonth||startMonth(nowDate),start=startMonth(selected),end=new Date(start.getFullYear(),start.getMonth()+1,0,12);
+ const leading=(start.getDay()+6)%7,count=Math.ceil((leading+end.getDate())/7)*7;
+ return {start,end,leading,count,todayKey:today()};
+}
+function readerHeatContent(){
+ const {start,end,leading,count,todayKey}=readerHeatDates(),history=durationLoad(),prefix=fmt(start).slice(0,7);
+ const days=Object.keys(history).filter(k=>k.startsWith(prefix)),total=days.reduce((acc,k)=>acc+dayDuration(history,k),0);
+ let cells=['一','二','三','四','五','六','日'].map(x=>'<span class="rh-dow" aria-hidden="true">'+x+'</span>').join('');
+ for(let i=0;i<count;i++){
+  const d=add(start,i-leading),key=fmt(d);
+  if(d<start||d>end){cells+='<span class="rh-empty" aria-hidden="true"></span>';continue}
+  const ms=dayDuration(history,key),level=durationLevel(ms), label=key+' · '+(ms?durationLabel(ms):'无计时记录');
+  cells+='<button type="button" class="rh-'+level+(key===todayKey?' rh-today':'')+'" data-rh-day="'+key+'" aria-label="'+label+'" title="'+label+'" aria-pressed="'+String(key===railDay)+'" '+(key>todayKey?'disabled':'')+'>'+d.getDate()+'</button>';
+ }
+ const label=String(start.getFullYear())+' 年 '+(start.getMonth()+1)+' 月';
+ return '<div class="reader-heat-month"><button type="button" data-rh-shift="-1" aria-label="阅读记录上一月">‹</button><b>'+label+'</b><button type="button" data-rh-shift="1" aria-label="阅读记录下一月" '+(start>=startMonth(new Date())?'disabled':'')+'>›</button></div><div class="reader-heat-grid">'+cells+'</div><div class="heat-legend" aria-label="阅读时长由少到多"><span>少</span>'+[0,1,2,3,4].map(n=>'<i class="heat-swatch heat-'+n+'" aria-hidden="true"></i>').join('')+'<span>多</span></div><div class="reader-heat-detail"><span id="rhSelectedDate">'+railDay.slice(5).replace('-','月')+'日 · 阅读时长</span><b>'+ (dayDuration(history,railDay)?durationLabel(dayDuration(history,railDay)):'暂无记录')+'</b></div>';
+}
+function readerHeatRefresh(force=false){
+ const panel=$('readerHeat'),body=$('readerHeatBody');if(!panel||!body)return;
+ if(!railMonth||!railDay){railMonth=startMonth(new Date());railDay=today()}
+ const history=durationLoad(),monthKey=fmt(railMonth).slice(0,7),total=Object.keys(history).filter(k=>k.startsWith(monthKey)).reduce((n,k)=>n+dayDuration(history,k),0);
+ const top=$('readerHeatSummary');if(top)top.textContent='合计 '+durationLabel(total,true);
+ const html=readerHeatContent();if(force||body.dataset.last!==html){
+  const prior=document.activeElement,focusDay=body.contains(prior)?prior.dataset.rhDay:null,focusShift=body.contains(prior)?prior.dataset.rhShift:null;
+  body.innerHTML=html;body.dataset.last=html;
+  if(focusDay){body.querySelector('[data-rh-day="'+focusDay+'"]')?.focus({preventScroll:true})}
+  else if(focusShift){const b=body.querySelector('[data-rh-shift="'+focusShift+'"]');if(b&&!b.disabled)b.focus({preventScroll:true})}
+ }
+}
+function initReaderHeat(){
+ const body=$('readerHeatBody');if(!body)return;railMonth=startMonth(new Date());railDay=today();readerHeatRefresh(true);
+ body.addEventListener('click',e=>{
+  const day=e.target.closest('[data-rh-day]'),shift=e.target.closest('[data-rh-shift]');
+  if(day&&!day.disabled){railDay=day.dataset.rhDay;readerHeatRefresh(true)}
+  else if(shift&&!shift.disabled){railMonth=new Date(railMonth.getFullYear(),railMonth.getMonth()+Number(shift.dataset.rhShift),1,12);railDay=fmt(railMonth).slice(0,7)===today().slice(0,7)?today():fmt(railMonth);readerHeatRefresh(true)}
+ });
+}
+
 function closeReaderExport(focus=false){const m=$('exportPopover'),b=$('readerExport');if(!m||!b)return;m.hidden=true;b.setAttribute('aria-expanded','false');if(focus)b.focus()}
 function bindReaderExport(a){const b=$('readerExport'),m=$('exportPopover');b.onclick=()=>{if(!m.hidden){closeReaderExport();return}m.hidden=false;b.setAttribute('aria-expanded','true');};$('downloadMd').onclick=()=>{closeReaderExport(true);download(`daily_cognition_${a.id}.md`,a.markdown,'text/markdown')};$('printArticle').onclick=()=>{closeReaderExport(true);window.print()}}
 document.addEventListener('click',e=>{if(!e.target.closest('#exportWrap'))closeReaderExport()});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('exportPopover')&&!$('exportPopover').hidden){e.preventDefault();closeReaderExport(true)}});
