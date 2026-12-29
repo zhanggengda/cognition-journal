@@ -610,6 +610,21 @@ html:not(.compact-reader) .app-page.nb-page,.nb-page{max-width:1200px;margin:0 a
 #nbNav.active{background:var(--soft);color:var(--accent)}
 @media(max-width:760px){.nb-workspace{display:block;min-height:0;border-radius:16px}.nb-sidebar{border:0}.nb-editor{display:none;min-height:0;padding:16px}.nb-workspace.nb-is-edit .nb-sidebar{display:none}.nb-workspace.nb-is-edit .nb-editor{display:flex}.nb-page:has(.nb-is-edit) .page-top{display:none}#nbBack{display:inline-block;min-height:36px;padding:6px 9px;font-size:12px}.nb-list{max-height:none;min-height:180px}.nb-meta{grid-template-columns:1fr}#nbBody{min-height:42dvh;font-size:16px}.nb-editor-head{gap:6px}.nb-editor-tools{margin-left:auto}.nb-footer{font-size:10px}.nb-page .page-top .tools{flex-shrink:0}}
 @media print{html[data-app-view=notes] .nb-sidebar,html[data-app-view=notes] .nb-editor-head,html[data-app-view=notes] .nb-toolbar{display:none}}
+</style><style>
+.nbs-top{display:flex;align-items:flex-end;flex-direction:column;gap:4px;min-width:0}
+.nbs-top button{display:flex;align-items:center;gap:6px;min-height:39px;font-weight:650;background:var(--panel);border-color:var(--line)}
+.nbs-top button.nbs-connected{color:var(--accent);background:var(--soft);border-color:var(--accent)}
+.nbs-top small{max-width:210px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--muted);font-size:11px}
+.nbs-dialog{width:min(580px,calc(100% - 24px));max-height:88dvh;overflow:auto;padding:20px}
+.nbs-dialog p{font-size:14px;line-height:1.7;color:var(--ink);margin:10px 0}
+.nbs-dialog .nbs-hint{font-size:12px;color:var(--muted);line-height:1.65;margin:6px 0 13px}
+.nbs-dialog .nbs-state{border:1px solid var(--line);padding:11px 13px;background:var(--soft);font-size:13px;line-height:1.6;color:var(--accent);border-radius:10px;margin:8px 0;overflow-wrap:anywhere}
+.nbs-dialog label:not(.nbs-checkline){display:block;font-size:13px;font-weight:650;margin:12px 0 4px}
+.nbs-dialog input:not([type=checkbox]){display:block;width:100%;padding:11px 12px;margin-top:6px;border:1px solid var(--line);color:var(--ink);background:var(--bg);border-radius:9px;font-size:16px}
+.nbs-checkline{display:flex;align-items:flex-start;gap:9px;font-size:13px;color:var(--ink);line-height:1.6;margin:10px 0}.nbs-checkline input{margin-top:4px;accent-color:var(--accent);height:17px;width:17px}
+.nbs-controls,.nbs-pass-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.nbs-controls button,.nbs-pass-actions button{flex:1;font-size:13px}
+#nbsConnect{width:100%;margin-top:9px;min-height:44px}
+@media(max-width:760px){.nbs-top{align-items:flex-start;max-width:130px}.nbs-top small{max-width:120px}.nb-page .page-top{flex-wrap:wrap}.nb-page .page-top .tools{width:100%;justify-content:space-between;align-items:flex-start}.nbs-dialog{padding:14px}}
 </style></head><body><header><div class="brand"><div class="logo"><img src="./icons/mark-96.png" alt="" width="96" height="96" decoding="async"></div><div><strong>每日认知边界拓展</strong><div class="eyebrow">COGNITION JOURNAL</div></div></div><div class="head-actions"><button id="mobileList" class="mobile-list" aria-expanded="false">目录</button><button id="homeTop" class="hide-mobile">阅读首页</button><button id="theme" aria-label="切换主题">☾ 夜间</button><button id="importTop" class="primary">＋ 导入文章</button><button id="settingsTop" type="button" aria-label="设置" title="设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16M8 5v4m8 1v4m-5 1v4"/></svg></button></div><div class="reader-progress" aria-hidden="true"><i></i></div></header>
 <dialog id="settingsShelf" class="reader-pref-dialog" aria-labelledby="settingsShelfTitle"><div class="pref-head"><h2 id="settingsShelfTitle">设置</h2><button id="settingsShelfClose" type="button" aria-label="关闭设置">✕</button></div><div class="settings-shelf-tools"><button id="cloudHome" type="button">跨设备同步</button><button id="syncHome" type="button">同步文章</button><button id="backupHome" type="button">导出记录</button><button id="pwaInstall" type="button">添加到桌面</button></div></dialog>
 <div class="layout" id="layout"><aside><div class="side-sticky"><button class="nav active" id="homeNav"><span>◷　阅读总览</span><span>›</span></button><button type="button" class="nav" id="nbNav"><span>▤　我的笔记</span><span>›</span></button><div class="side-label">文章书架 <span id="sideCount"></span></div><input id="search" type="search" placeholder="搜索标题、关键词" aria-label="搜索文章"><div style="margin-top:8px"><select id="filter" aria-label="阅读状态"><option value="all">全部文章</option><option value="unread">尚未阅读</option><option value="read">已读完成</option></select></div><div id="list" class="article-list"></div><details class="settings"><summary>数据与备份</summary><p>阅读记录保存在当前浏览器。换设备或清除缓存前请导出备份。</p><div class="tools"><button id="mobileImport" class="mobile-import">导入文章</button><button id="backup">导出备份</button><button id="restore">恢复备份</button><button id="sync">同步文章</button></div><p>本地版可批量导入每日 Markdown；在线部署后自动检查同目录 articles.json。</p></details><div class="side-foot" id="sideStatus"></div></div></aside><main id="main" class="main"></main></div><input hidden type="file" id="importInput" accept=".md,.markdown,text/markdown,text/plain" multiple><input hidden type="file" id="restoreInput" accept=".json,application/json"><div id="toast" class="toast" role="status" hidden></div>
@@ -1580,6 +1595,8 @@ document.addEventListener('click',e=>{if(!e.target.closest('#exportWrap'))closeR
 
 /* Personal notebook: local only. Never included in public repository sync. */
 const NOTEBOOK_KEY='cognition-notebook-v1';
+function nbLegacyRev(n){let h=2166136261;for(const ch of JSON.stringify([n.id,n.title,n.body,n.tags,n.article,n.quote,n.pinned,n.deleted,n.updated]))h=Math.imul(h^ch.charCodeAt(0),16777619);return 'legacy-'+(h>>>0).toString(36)+'-'+(Number(n.updated)||0).toString(36).replace(/[^a-z0-9]/g,'')}
+
 let nbUnsaved=null;window.addEventListener("beforeunload",e=>{if(nbUnsaved){e.preventDefault();e.returnValue=""}});
 let nbQuery='',nbFilter='all',nbTag='',nbSelected=null,nbEdit=false,nbPreview=false;
 const nbId=()=>globalThis.crypto?.randomUUID?.()||'note-'+Date.now()+'-'+Math.random().toString(36).slice(2);
@@ -1589,13 +1606,13 @@ function nbClean(v){
  for(const n of v){
   if(!n||typeof n.id!=='string'||!/^[a-zA-Z0-9-]{6,100}$/.test(n.id)||seen.has(n.id)||typeof n.title!=='string'||typeof n.body!=='string'||n.title.length>200||n.body.length>100000)continue;
   seen.add(n.id);
-  out.push({id:n.id,title:n.title,body:n.body,tags:Array.isArray(n.tags)?[...new Set(n.tags.filter(t=>typeof t==='string'&&t.trim()&&t.length<=40).map(t=>t.trim()))].slice(0,20):[],article:/^\d{3,6}$/.test(n.article||'')?n.article:'',quote:typeof n.quote==='string'?n.quote.slice(0,10000):'',created:Number.isFinite(n.created)?n.created:Date.now(),updated:Number.isFinite(n.updated)?n.updated:Date.now(),pinned:n.pinned===true,deleted:n.deleted===true});
+  out.push({id:n.id,title:n.title,body:n.body,tags:Array.isArray(n.tags)?[...new Set(n.tags.filter(t=>typeof t==='string'&&t.trim()&&t.length<=40).map(t=>t.trim()))].slice(0,20):[],article:/^\d{3,6}$/.test(n.article||'')?n.article:'',quote:typeof n.quote==='string'?n.quote.slice(0,10000):'',created:Number.isFinite(n.created)?n.created:Date.now(),updated:Number.isFinite(n.updated)?n.updated:Date.now(),pinned:n.pinned===true,deleted:n.deleted===true,rev:typeof n.rev==='string'&&/^[A-Za-z0-9-]{6,100}$/.test(n.rev)?n.rev:nbLegacyRev(n)});
  }
  return out;
 }
 function nbLoad(){try{return nbClean(JSON.parse(localStorage.getItem(NOTEBOOK_KEY)||'[]'))}catch{return []}}
-function nbWrite(rows){try{localStorage.setItem(NOTEBOOK_KEY,JSON.stringify(nbClean(rows)));return true}catch{toast('笔记保存失败，请复制或导出当前文字');return false}}
-function nbUpdate(id,changes){const rows=nbLoad(),n=rows.find(r=>r.id===id);if(!n)return false;Object.assign(n,changes,{updated:Date.now()});return nbWrite(rows)}
+function nbWrite(rows,quiet=false){try{localStorage.setItem(NOTEBOOK_KEY,JSON.stringify(nbClean(rows)));if(!quiet)nbsQueue();return true}catch{toast('笔记保存失败，请复制或导出当前文字');return false}}
+function nbUpdate(id,changes){const rows=nbLoad(),n=rows.find(r=>r.id===id);if(!n)return false;if(Object.entries(changes).every(([k,v])=>JSON.stringify(n[k])===JSON.stringify(v)))return true;Object.assign(n,changes,{updated:Date.now(),rev:nbId()});return nbWrite(rows)}
 function nbMerge(raw){
  const rows=nbLoad();for(const n of nbClean(raw)){const old=rows.find(x=>x.id===n.id);if(!old){rows.push(n);continue}
  if(JSON.stringify(old)===JSON.stringify(n))continue;
@@ -1606,7 +1623,7 @@ function nbMerge(raw){
  return nbWrite(rows);
 }
 function nbNew(article='',quote='',body='',title=''){
- const now=Date.now(),n={id:nbId(),title,body,tags:[],article,quote,created:now,updated:now,pinned:false,deleted:false};
+ const now=Date.now(),n={id:nbId(),title,body,tags:[],article,quote,created:now,updated:now,pinned:false,deleted:false,rev:nbId()};
  if(!nbWrite([n,...nbLoad()]))return;
  nbSelected=n.id;nbEdit=true;nbPreview=false;nbQuery='';nbFilter='all';nbTag='';
  if(appView!=='notes')appGo('notes');else renderNotebook();
@@ -1629,7 +1646,7 @@ function nbEditor(){
  const host=$('nbEditor'),saved=nbLoad().find(v=>v.id===nbSelected),n=saved&&nbUnsaved?.id===saved.id?{...saved,...nbUnsaved}:saved;
  if(!n){host.innerHTML='<div class="nb-blank">'+APP_ICONS.notes+'<h2>留下一点自己的想法</h2><p>写一段感想，收藏一个灵感，或把读到的观点变成自己的知识。</p><button class="primary" id="nbEmptyNew">＋ 新建笔记</button></div>';$('nbEmptyNew').onclick=()=>nbNew();return}
  const art=nbArt(n),options='<option value="">不关联文章</option>'+articles.map(a=>'<option value="'+a.id+'" '+(a.id===n.article?'selected':'')+'>第 '+a.id+' 篇 · '+esc(a.title)+'</option>').join('')+(n.article&&!art?'<option selected value="'+n.article+'">第 '+n.article+' 篇（暂不可用）</option>':'');
- host.innerHTML='<div class="nb-editor-head"><button id="nbBack" type="button">‹ 笔记列表</button><span id="nbStatus" role="status">已保存在本机</span><div class="nb-editor-tools">'+(n.deleted?'<button id="nbRestore">恢复笔记</button>':'<button id="nbPin" aria-pressed="'+n.pinned+'">'+(n.pinned?'取消置顶':'置顶')+'</button><button id="nbExport">导出 MD</button><button id="nbDelete" class="nb-danger">删除</button>')+'</div></div><input id="nbTitle" type="text" maxlength="200" aria-label="笔记标题" placeholder="无标题笔记" value="'+esc(n.title)+'" '+(n.deleted?'readonly':'')+'><div class="nb-meta"><label>标签 <input id="nbTags" maxlength="820" placeholder="灵感，阅读，教学…" value="'+esc(n.tags.join('，'))+'" '+(n.deleted?'readonly':'')+'></label><label>关联文章 <select id="nbArticle" '+(n.deleted?'disabled':'')+'>'+options+'</select></label></div>'+(n.article&&art?'<button class="nb-source" type="button" data-open="'+art.id+'">'+APP_ICONS.articles+'<span>阅读原文 · '+esc(art.title)+'</span> ↗</button>':'')+(n.quote?'<blockquote class="nb-quote">'+esc(n.quote)+'</blockquote>':'')+'<div class="nb-toolbar">'+(n.deleted?'':'<button data-nb-format="heading" title="小标题">H</button><button data-nb-format="bold" title="加粗"><b>B</b></button><button data-nb-format="list" title="项目列表">≡</button><button data-nb-format="check" title="待办清单">☑</button><button data-nb-format="quote" title="引用">❝</button>')+'<button id="nbPreview" aria-pressed="'+nbPreview+'">'+(nbPreview?'返回编辑':'Markdown 预览')+'</button></div><textarea id="nbBody" aria-label="笔记正文" placeholder="今天有什么想法？" maxlength="100000" '+(n.deleted?'readonly':'')+(nbPreview?' hidden':'')+'>'+esc(n.body)+'</textarea><div id="nbRendered" class="nb-rendered" '+(!nbPreview?'hidden':'')+'></div><div class="nb-footer"><span>仅本机保存 · 不上传公开仓库</span><span id="nbWords">'+n.body.trim().length+' 字符</span></div>';
+ host.innerHTML='<div class="nb-editor-head"><button id="nbBack" type="button">‹ 笔记列表</button><span id="nbStatus" role="status">已保存在本机</span><div class="nb-editor-tools">'+(n.deleted?'<button id="nbRestore">恢复笔记</button>':'<button id="nbPin" aria-pressed="'+n.pinned+'">'+(n.pinned?'取消置顶':'置顶')+'</button><button id="nbExport">导出 MD</button><button id="nbDelete" class="nb-danger">删除</button>')+'</div></div><input id="nbTitle" type="text" maxlength="200" aria-label="笔记标题" placeholder="无标题笔记" value="'+esc(n.title)+'" '+(n.deleted?'readonly':'')+'><div class="nb-meta"><label>标签 <input id="nbTags" maxlength="820" placeholder="灵感，阅读，教学…" value="'+esc(n.tags.join('，'))+'" '+(n.deleted?'readonly':'')+'></label><label>关联文章 <select id="nbArticle" '+(n.deleted?'disabled':'')+'>'+options+'</select></label></div>'+(n.article&&art?'<button class="nb-source" type="button" data-open="'+art.id+'">'+APP_ICONS.articles+'<span>阅读原文 · '+esc(art.title)+'</span> ↗</button>':'')+(n.quote?'<blockquote class="nb-quote">'+esc(n.quote)+'</blockquote>':'')+'<div class="nb-toolbar">'+(n.deleted?'':'<button data-nb-format="heading" title="小标题">H</button><button data-nb-format="bold" title="加粗"><b>B</b></button><button data-nb-format="list" title="项目列表">≡</button><button data-nb-format="check" title="待办清单">☑</button><button data-nb-format="quote" title="引用">❝</button>')+'<button id="nbPreview" aria-pressed="'+nbPreview+'">'+(nbPreview?'返回编辑':'Markdown 预览')+'</button></div><textarea id="nbBody" aria-label="笔记正文" placeholder="今天有什么想法？" maxlength="100000" '+(n.deleted?'readonly':'')+(nbPreview?' hidden':'')+'>'+esc(n.body)+'</textarea><div id="nbRendered" class="nb-rendered" '+(!nbPreview?'hidden':'')+'></div><div class="nb-footer"><span>本机自动保存 · 同步仅上传加密数据</span><span id="nbWords">'+n.body.trim().length+' 字符</span></div>';
  const title=$('nbTitle'),body=$('nbBody'),tag=$('nbTags'),article=$('nbArticle'),status=$('nbStatus');
  function saveEdit(){const tags=[...new Set(tag.value.split(/[,，、\n]/).map(x=>x.trim().replace(/^#/,'')).filter(Boolean).map(x=>x.slice(0,40)))].slice(0,20);const changes={title:title.value,body:body.value,tags,article:article.value};const ok=nbUpdate(n.id,changes);if(ok&&nbUnsaved?.id===n.id)nbUnsaved=null;else if(!ok)nbUnsaved={id:n.id,...changes};status.textContent=ok?'已保存在本机':'保存失败 · 请复制正文';status.classList.toggle('nb-danger',!ok);$('nbWords').textContent=body.value.trim().length+' 字符';if(ok)nbRenderList();return ok}
  if(!n.deleted){title.oninput=body.oninput=tag.oninput=saveEdit;article.onchange=()=>{if(saveEdit())nbEditor()};$('nbPin').onclick=()=>{if(saveEdit()&&nbUpdate(n.id,{pinned:!n.pinned})){nbRenderList();nbEditor()}};$('nbExport').onclick=()=>{const d={...n,title:title.value,body:body.value,tags:tag.value.split(/[,，、\n]/).map(t=>t.trim()).filter(Boolean),article:article.value};download('note-'+n.id+'.md',nbNoteMd(d),'text/markdown')};$('nbDelete').onclick=()=>{if(saveEdit()&&nbUpdate(n.id,{deleted:true})){nbSelected=null;nbEdit=false;renderNotebook();toast('已移至最近删除，可恢复')}}}
@@ -1646,12 +1663,147 @@ function nbMarkdown(raw){
 }
 function renderNotebook(){
  const rows=nbLoad();if(nbSelected&&!rows.some(n=>n.id===nbSelected)){nbSelected=null;nbEdit=false}
- $('main').innerHTML='<div class="app-page nb-page">'+appPage('我的笔记','记录灵感与阅读感想','<button id="nbNew" class="primary">＋ 新建笔记</button>')+'<div class="nb-workspace '+(nbEdit?'nb-is-edit':'')+'"><section class="nb-sidebar"><div class="nb-search"><input id="nbSearch" class="app-search" type="search" aria-label="搜索笔记" placeholder="搜索标题、正文、标签…" value="'+esc(nbQuery)+'"><div class="nb-filters">'+[['all','全部'],['linked','阅读'],['free','随想'],['pinned','置顶'],['trash','最近删除']].map(([k,t])=>'<button data-nb-filter="'+k+'" aria-pressed="'+(k===nbFilter)+'">'+t+'</button>').join('')+'</div><label class="nb-tag-select"><select id="nbTag" aria-label="按标签筛选"></select><span id="nbCount"></span></label></div><div id="nbList" class="nb-list"></div><div class="nb-sidebar-footer"><button id="nbBackup">备份笔记</button><button id="nbImport">恢复备份</button><input type="file" accept=".json,application/json" id="nbImportFile" hidden></div><details class="nb-legacy"><summary>已有独立思考</summary><div id="nbLegacy"></div></details></section><section class="nb-editor" id="nbEditor"></section></div></div>';
- $('nbNew').onclick=()=>nbNew();$('nbSearch').oninput=e=>{nbQuery=e.target.value;nbRenderList()};$('nbTag').onchange=e=>{nbTag=e.target.value;nbRenderList()};document.querySelectorAll('[data-nb-filter]').forEach(b=>b.onclick=()=>{nbFilter=b.dataset.nbFilter;nbTag='';nbSelected=null;nbEdit=false;renderNotebook()});
+ $('main').innerHTML='<div class="app-page nb-page">'+appPage('我的笔记','记录灵感与阅读感想','<div class="nbs-top"><button id="nbSyncBtn" type="button"><span aria-hidden="true">↻</span> 笔记同步</button><small id="nbSyncLabel" aria-live="polite"></small></div><button id="nbNew" class="primary">＋ 新建笔记</button>')+'<div class="nb-workspace '+(nbEdit?'nb-is-edit':'')+'"><section class="nb-sidebar"><div class="nb-search"><input id="nbSearch" class="app-search" type="search" aria-label="搜索笔记" placeholder="搜索标题、正文、标签…" value="'+esc(nbQuery)+'"><div class="nb-filters">'+[['all','全部'],['linked','阅读'],['free','随想'],['pinned','置顶'],['trash','最近删除']].map(([k,t])=>'<button data-nb-filter="'+k+'" aria-pressed="'+(k===nbFilter)+'">'+t+'</button>').join('')+'</div><label class="nb-tag-select"><select id="nbTag" aria-label="按标签筛选"></select><span id="nbCount"></span></label></div><div id="nbList" class="nb-list"></div><div class="nb-sidebar-footer"><button id="nbBackup">备份笔记</button><button id="nbImport">恢复备份</button><input type="file" accept=".json,application/json" id="nbImportFile" hidden></div><details class="nb-legacy"><summary>已有独立思考</summary><div id="nbLegacy"></div></details></section><section class="nb-editor" id="nbEditor"></section></div></div>';
+ $('nbNew').onclick=()=>nbNew();$('nbSyncBtn').onclick=nbsOpen;nbsSet(nbsStatus);$('nbSearch').oninput=e=>{nbQuery=e.target.value;nbRenderList()};$('nbTag').onchange=e=>{nbTag=e.target.value;nbRenderList()};document.querySelectorAll('[data-nb-filter]').forEach(b=>b.onclick=()=>{nbFilter=b.dataset.nbFilter;nbTag='';nbSelected=null;nbEdit=false;renderNotebook()});
  $('nbBackup').onclick=()=>download('cognition-notes-'+today()+'.json',JSON.stringify({version:1,notebook:nbLoad()},null,2));$('nbImport').onclick=()=>$('nbImportFile').click();$('nbImportFile').onchange=async e=>{const file=e.target.files[0];if(!file)return;try{if(file.size>15000000)throw Error('备份文件过大');const json=JSON.parse(await file.text());if(json.version!==1||!Array.isArray(json.notebook))throw Error('请选择有效的笔记备份');if(nbMerge(json.notebook)){renderNotebook();toast('已合并笔记，保留原有内容')}}catch(err){toast('导入失败：'+err.message)}};
  const legacy=$('nbLegacy');for(const a of articles){let value='';try{value=localStorage.getItem('cognition-note-v2-'+a.id)||''}catch{}if(!value.trim())continue;const b=document.createElement('button');b.type='button';b.textContent='收录第 '+a.id+' 篇 · '+a.title;b.onclick=()=>nbNew(a.id,'',value,'第 '+a.id+' 篇 · 独立思考');legacy.append(b)}if(!legacy.children.length)legacy.textContent='还没有保存的独立思考。';
  nbRenderList();nbEditor();
 }
+
+
+/* Encrypted notebook vault. GitHub receives ciphertext only; never public plaintext. */
+const NBS_PATH='notebook-vault.enc.json',NBS_STATE='cognition-notebook-sync-v1',NBS_DB='cognition-notebook-device-v1',NBS_ROUNDS=600000;
+let nbsCfg={repo:'zhanggengda/cognition-journal',allowPublic:false,baseline:{},last:0},nbsSession=null,nbsBusy=false,nbsTimer=0,nbsAgain=false,nbsStatus='未连接 · 仅本机保存',nbsEpoch=0;
+try{const x=JSON.parse(localStorage.getItem(NBS_STATE)||'null');if(x&&nbsRepoOK(x.repo))nbsCfg={repo:x.repo,allowPublic:x.allowPublic===true,baseline:nbsBaseClean(x.baseline),last:Number(x.last)||0}}catch{}
+function nbsRepoOK(s){return typeof s==='string'&&/^zhanggengda\/[A-Za-z0-9_.-]{1,100}$/i.test(s)&&!s.endsWith('/.')&&!s.endsWith('/..')}
+function nbsBaseClean(x){const out={};for(const [k,v] of Object.entries(x||{}))if(/^[A-Za-z0-9-]{6,100}$/.test(k)&&typeof v==='string'&&/^[A-Za-z0-9-]{6,100}$/.test(v))out[k]=v;return out}
+function nbsSaveConfig(){try{localStorage.setItem(NBS_STATE,JSON.stringify(nbsCfg))}catch{}}
+function nbsRevRows(rows){return Object.fromEntries(rows.map(n=>[n.id,n.rev]))}
+function nbsSame(a,b){return !!a&&!!b&&JSON.stringify([a.title,a.body,a.tags,a.article,a.quote,a.pinned,a.deleted])===JSON.stringify([b.title,b.body,b.tags,b.article,b.quote,b.pinned,b.deleted])}
+function nbsDigest(rows){return JSON.stringify([...rows].sort((a,b)=>a.id.localeCompare(b.id)))}
+function nbsMergeRows(local,remote,baseline){
+ const out=new Map(remote.map(n=>[n.id,n])),conflicts=[];
+ for(const n of local){const r=out.get(n.id);
+  if(!r){out.set(n.id,n);continue}
+  if(nbsSame(n,r))continue;
+  if(baseline[n.id]===n.rev&&baseline[n.id]!==r.rev)continue;
+  if(baseline[n.id]===r.rev&&baseline[n.id]!==n.rev){out.set(n.id,n);continue}
+  // Concurrent edits (including deletion) preserve both versions.
+  const id='conflict-'+n.id.slice(0,40)+'-'+n.rev.slice(0,40);
+  if(!out.has(id)){const copy={...n,id,title:(n.title||nbName(n)).slice(0,185)+'（冲突副本）'};out.set(id,copy);conflicts.push({from:n.id,to:id})}
+ }
+ return {rows:[...out.values()],conflicts};
+}
+const nbsBytes=s=>new TextEncoder().encode(s),nbsText=b=>new TextDecoder('utf-8',{fatal:true}).decode(b);
+function nbsB64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s)}
+function nbsUn64(s,max=1000000){if(typeof s!=='string'||s.length>Math.ceil(max/3)*4+4||!/^[A-Za-z0-9+/]*={0,2}$/.test(s))throw Error('加密数据格式无效');const v=atob(s);return Uint8Array.from(v,c=>c.charCodeAt(0))}
+function nbsRandom(n){return crypto.getRandomValues(new Uint8Array(n))}
+function nbsSalt(e){if(!e||e.version!==1||e.kdf!=='PBKDF2-SHA256'||e.rounds!==NBS_ROUNDS||e.algorithm!=='AES-256-GCM')throw Error('云端加密文件格式不兼容，未覆盖');const salt=nbsUn64(e.salt,64);if(salt.length!==16)throw Error('加密参数无效');return salt}
+async function nbsDerive(pass,salt){const material=await crypto.subtle.importKey('raw',nbsBytes(pass),'PBKDF2',false,['deriveKey']);return crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt,iterations:NBS_ROUNDS},material,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])}
+function nbsAAD(repo){return nbsBytes('Cognition Notebook Vault v1|'+repo.toLowerCase()+'|'+NBS_PATH)}
+async function nbsEncrypt(rows,key,salt,repo){const data=nbsBytes(JSON.stringify({version:1,notes:rows}));if(data.length>540000)throw Error('笔记加密文件接近容量上限（约 540 KB），请先备份整理');const iv=nbsRandom(12),cipher=await crypto.subtle.encrypt({name:'AES-GCM',iv,additionalData:nbsAAD(repo)},key,data);return {version:1,kdf:'PBKDF2-SHA256',rounds:NBS_ROUNDS,algorithm:'AES-256-GCM',salt:nbsB64(salt),iv:nbsB64(iv),ciphertext:nbsB64(new Uint8Array(cipher))}}
+async function nbsDecrypt(e,key,repo){nbsSalt(e);const iv=nbsUn64(e.iv,32);if(iv.length!==12)throw Error('加密参数无效');let data;try{data=await crypto.subtle.decrypt({name:'AES-GCM',iv,additionalData:nbsAAD(repo)},key,nbsUn64(e.ciphertext,550000))}catch{throw Error('同步密码不匹配，或云端数据已损坏。未覆盖任何笔记。')}const json=JSON.parse(nbsText(new Uint8Array(data)));if(json.version!==1||!Array.isArray(json.notes))throw Error('云端笔记格式不兼容');const notes=nbClean(json.notes);if(notes.length!==json.notes.length)throw Error('云端存在无效笔记，未覆盖');return notes}
+async function nbsRequest(session,path,options={}){
+ const resp=await fetch('https://api.github.com/repos/'+session.repo+path,{...options,cache:'no-store',redirect:'error',headers:{Accept:'application/vnd.github+json','Authorization':'Bearer '+session.token,'X-GitHub-Api-Version':'2022-11-28',...(options.body?{'Content-Type':'application/json'}:{})}});
+ if(resp.status===404&&(!options.method||options.method==='GET'))return null;
+ if(!resp.ok){const e=Error('GitHub 请求失败（HTTP '+resp.status+'）');e.status=resp.status;throw e}
+ return resp.json();
+}
+async function nbsRepo(session){const r=await nbsRequest(session,'');if(!r||String(r.full_name).toLowerCase()!==session.repo.toLowerCase())throw Error('仓库不存在，或令牌没有访问权限');if(r.private!==true&&!session.allowPublic)throw Error('此仓库是公开的。请选择私有仓库，或明确允许存放加密文件。');if(r.permissions?.push===false)throw Error('令牌没有仓库写入权限');if(!r.default_branch)throw Error('仓库尚未初始化，请先创建 README');return r}
+async function nbsBranch(session,repo){
+ if(repo.private===true)return repo.default_branch;
+ // Public-site commits should not redeploy the reading website.
+ const branch='cognition-notebook-sync-v1',path='/git/ref/heads/'+branch,found=await nbsRequest(session,path);
+ if(found)return branch;
+ const head=await nbsRequest(session,'/git/ref/heads/'+encodeURIComponent(repo.default_branch));if(!head?.object?.sha)throw Error('无法初始化加密同步分支');
+ try{await nbsRequest(session,'/git/refs',{method:'POST',body:JSON.stringify({ref:'refs/heads/'+branch,sha:head.object.sha})})}
+ catch(e){if(![409,422].includes(e.status)||!await nbsRequest(session,path))throw e}
+ return branch;
+}
+async function nbsRead(session,branch){const f=await nbsRequest(session,'/contents/'+NBS_PATH+'?ref='+encodeURIComponent(branch));if(!f)return {sha:null,envelope:null};if(f.type!=='file'||f.encoding!=='base64'||!f.sha||typeof f.content!=='string')throw Error('加密文件读取失败，未覆盖');const envelope=JSON.parse(nbsText(nbsUn64(f.content.replace(/\s/g,''),800000)));nbsSalt(envelope);return {sha:f.sha,envelope}}
+async function nbsPut(session,branch,sha,envelope){const body={message:'Sync encrypted notebook',branch,content:nbsB64(nbsBytes(JSON.stringify(envelope)))};if(sha)body.sha=sha;const r=await nbsRequest(session,'/contents/'+NBS_PATH,{method:'PUT',body:JSON.stringify(body)});if(!r?.content?.sha)throw Error('云端写入未确认，请稍后重试');return r.content.sha}
+function nbsDb(){return new Promise((resolve,reject)=>{const r=indexedDB.open(NBS_DB,1);r.onupgradeneeded=()=>r.result.createObjectStore('device');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}
+async function nbsDeviceGet(){const db=await nbsDb();try{return await new Promise((resolve,reject)=>{const t=db.transaction('device','readonly'),r=t.objectStore('device').get('session');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error)})}finally{db.close()}}
+async function nbsDeviceSet(value){const db=await nbsDb();try{await new Promise((resolve,reject)=>{const t=db.transaction('device','readwrite'),s=t.objectStore('device');if(value)s.put(value,'session');else s.delete('session');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('设备授权保存失败'))})}finally{db.close()}}
+async function nbsRemember(session){const deviceKey=await crypto.subtle.generateKey({name:'AES-GCM',length:256},false,['encrypt','decrypt']),iv=nbsRandom(12),sealed=await crypto.subtle.encrypt({name:'AES-GCM',iv},deviceKey,nbsBytes(session.token));await nbsDeviceSet({repo:session.repo,allowPublic:session.allowPublic,key:session.key,salt:session.salt,deviceKey,iv,sealed})}
+async function nbsRestoreDevice(){try{const d=await nbsDeviceGet();if(!d||!nbsRepoOK(d.repo)||d.repo!==nbsCfg.repo||nbsSession||nbsEpoch)return;const token=nbsText(new Uint8Array(await crypto.subtle.decrypt({name:'AES-GCM',iv:d.iv},d.deviceKey,d.sealed)));if(nbsSession||nbsEpoch)return;nbsSession={repo:d.repo,allowPublic:d.allowPublic===true,key:d.key,salt:d.salt,token};nbsSet('本设备已授权 · 正在同步');await nbsSync(false)}catch{nbsSet('未能恢复设备授权 · 请重新连接')}}
+function nbsSet(msg){nbsStatus=msg;const label=$('nbSyncLabel');if(label)label.textContent=msg;const ds=$('nbsDialogStatus');if(ds)ds.textContent=msg;const s=$('nbSyncBtn');if(s){s.classList.toggle('nbs-connected',!!nbsSession);s.setAttribute('aria-label','笔记同步：'+msg)}const m=$('nbsManual');if(m)m.disabled=!nbsSession||nbsBusy;const d=$('nbsDisconnect');if(d)d.disabled=!nbsSession||nbsBusy}
+function nbsQueue(){if(!nbsSession)return;nbsSet('本机已保存 · 待同步');if(nbsBusy){nbsAgain=true;return}clearTimeout(nbsTimer);nbsTimer=setTimeout(()=>nbsSync(false),6500)}
+function nbsRefreshNotebook(conflicts=[]){
+ if(appView!=='notes')return;
+ const selectedConflict=conflicts.find(c=>c.from===nbSelected);
+ if(selectedConflict)nbSelected=selectedConflict.to;
+ const focus=document.activeElement,field=focus?.id,begin=focus?.selectionStart,end=focus?.selectionEnd,scroll=window.scrollY;
+ if(nbUnsaved)return;renderNotebook();const el=field&&$(field);if(el&&['nbTitle','nbTags','nbBody','nbSearch'].includes(field)){el.focus({preventScroll:true});try{el.setSelectionRange(begin,end)}catch{}}window.scrollTo({top:scroll,behavior:'instant'});
+}
+async function nbsSync(manual=false,pass=null){
+ if(!nbsSession||nbsBusy){if(nbsBusy)nbsAgain=true;return false}
+ const session=nbsSession,epoch=nbsEpoch;nbsBusy=true;nbsAgain=false;nbsSet('正在加密同步…');clearTimeout(nbsTimer);
+ try{
+  const meta=await nbsRepo(session),branch=await nbsBranch(session,meta);
+  for(let i=0;i<4;i++){
+   if(epoch!==nbsEpoch||nbsSession!==session)return false;
+   const file=await nbsRead(session,branch);let remote=[];
+   if(file.envelope){const salt=nbsSalt(file.envelope);if(nbsB64(salt)!==nbsB64(session.salt)){if(!pass)throw Error('云端密钥已变化，请重新输入同步密码');session.salt=salt;session.key=await nbsDerive(pass,salt)}
+    remote=await nbsDecrypt(file.envelope,session.key,session.repo);
+   }else if(Object.keys(nbsCfg.baseline).length)throw Error('云端文件缺失，为防止覆盖已暂停同步；本机笔记仍在');
+   const local=nbLoad(),baseline=nbsCfg.repo===session.repo?nbsCfg.baseline:{},merged=nbsMergeRows(local,remote,baseline),rows=merged.rows;
+   // If no cloud exists, create an encrypted empty vault, so the password is verified on device 2.
+   const changed=!file.sha||nbsDigest(rows)!==nbsDigest(remote);
+   if(changed){
+    const envelope=await nbsEncrypt(rows,session.key,session.salt,session.repo);
+    if(epoch!==nbsEpoch||nbsSession!==session)return false;
+    try{await nbsPut(session,branch,file.sha,envelope)}catch(e){if([409,422].includes(e.status)&&i<3)continue;throw e}
+   }
+   if(epoch!==nbsEpoch||nbsSession!==session)return false;
+   const latest=nbLoad(),reconciled=nbsMergeRows(latest,rows,nbsRevRows(local));
+   // Preserve edits typed while a network request was in flight.
+   const localChanged=nbsDigest(latest)!==nbsDigest(reconciled.rows);
+   if(localChanged&&!nbWrite(reconciled.rows,true))throw Error('本机保存失败，云端数据仍已保留');
+   nbsCfg={repo:session.repo,allowPublic:session.allowPublic,baseline:nbsRevRows(rows),last:Date.now()};nbsSaveConfig();
+   if(localChanged)nbsRefreshNotebook([...merged.conflicts,...reconciled.conflicts]);
+   const count=merged.conflicts.length+reconciled.conflicts.length,pending=nbsDigest(reconciled.rows)!==nbsDigest(rows);
+   nbsAgain=nbsAgain||pending;
+   nbsSet(pending?'本机有新修改 · 待同步':'已同步 '+new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit'})+(count?' · 已保留冲突副本':''));
+   if(manual)toast(nbsStatus);
+   return true;
+  }throw Error('云端同时写入，稍后重试');
+ }catch(e){nbsSet('同步失败 · 本机笔记保留：'+e.message);if(manual)toast(nbsStatus);return false}
+ finally{nbsBusy=false;nbsSet(nbsStatus);if(nbsAgain&&nbsSession) {nbsAgain=false;clearTimeout(nbsTimer);nbsTimer=setTimeout(()=>nbsSync(false),4000)}}
+}
+const nbsDialog=document.createElement('dialog');nbsDialog.id='nbsDialog';nbsDialog.className='reader-pref-dialog nbs-dialog';nbsDialog.setAttribute('aria-labelledby','nbsTitle');
+nbsDialog.innerHTML='<div class="pref-head"><h2 id="nbsTitle">笔记加密同步</h2><button id="nbsClose" type="button" aria-label="关闭">✕</button></div><div id="nbsDialogStatus" role="status" class="nbs-state"></div><p>在电脑和手机使用同一个仓库、同一个同步密码。正文、标题、标签和摘录在设备上加密，只有密文进入 GitHub；不会通过原来的公开阅读进度通道上传。</p><div id="nbsSetup"><label>同步仓库<input id="nbsRepo" type="text" autocomplete="off" spellcheck="false" placeholder="zhanggengda/cognition-journal-notes"></label><p class="nbs-hint">推荐单独的私有仓库。也可使用现有公开仓库，但密文和 Git 历史会公开可见，必须使用高强度随机密码。</p><label class="nbs-checkline"><input id="nbsAllowPublic" type="checkbox"> 我允许在公开仓库仅存放加密文件（若选择公开仓库）</label><label>GitHub 细粒度令牌<input id="nbsToken" type="password" autocomplete="off" placeholder="github_pat_…"></label><p class="nbs-hint">令牌仅需目标仓库 Contents 读写权限。使用当前会话已有授权时可以不填写。<a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">创建令牌 ↗</a></p><label>同步密码（至少 16 字符）<input id="nbsPass" type="password" autocomplete="off" minlength="16" placeholder="首次设置或输入另一设备的密码"></label><div class="nbs-pass-actions"><button id="nbsGenerate" type="button">生成高强度密码</button><button id="nbsShow" type="button">显示密码</button></div><label>再次输入同一密码<input id="nbsConfirm" type="password" autocomplete="off" placeholder="确认同步密码"></label><label class="nbs-checkline"><input id="nbsRemember" type="checkbox"> 记住此设备（仅在自己的电脑或手机勾选）</label><p class="nbs-hint">记住后，设备会加密保存授权并自动同步。遗失同步密码无法恢复新设备上的密文；本机笔记仍可导出。请在密码管理器保存它，不要发给任何人。</p><button id="nbsConnect" type="button" class="primary">连接并同步</button></div><div class="nbs-controls"><button id="nbsManual" type="button">立即同步</button><button id="nbsDisconnect" type="button">断开本机授权</button></div><p class="nbs-hint">离线可继续写。恢复网络后自动合并；同时修改同一笔记时保留冲突副本，不会静默覆盖。断开不会删除本机笔记或云端密文。</p>';
+document.body.append(nbsDialog);
+function nbsOpen(){ $('nbsRepo').value=nbsCfg.repo;$('nbsAllowPublic').checked=nbsCfg.allowPublic;$('nbsToken').value='';$('nbsPass').value='';$('nbsConfirm').value='';$('nbsPass').type='password';$('nbsShow').textContent='显示密码';$('nbsRemember').checked=false;$('nbsSetup').hidden=!!nbsSession;nbsSet(nbsStatus);if(!nbsDialog.open)nbsDialog.showModal()}
+$('nbsClose').onclick=()=>nbsDialog.close();
+$('nbsShow').onclick=()=>{const p=$('nbsPass'),shown=p.type==='text';p.type=shown?'password':'text';$('nbsShow').textContent=shown?'显示密码':'隐藏密码'};
+$('nbsGenerate').onclick=()=>{const p=nbsB64(nbsRandom(24)).replace(/\+/g,'-').replace(/\//g,'_');$('nbsPass').value=p;$('nbsConfirm').value=p;$('nbsPass').type='text';$('nbsShow').textContent='隐藏密码';$('nbsPass').focus();$('nbsPass').select();nbsSet('已生成随机密码 · 请妥善保存，再连接另一台设备')};
+$('nbsManual').onclick=()=>nbsSync(true);
+$('nbsDisconnect').onclick=async()=>{if(nbsBusy)return;if(!confirm('断开这台设备的笔记同步？本机已有笔记不会被删除。'))return;nbsEpoch++;nbsSession=null;clearTimeout(nbsTimer);try{await nbsDeviceSet(null)}catch{nbsSet('无法移除记住的设备授权，请清除此站点授权存储');return}$('nbsSetup').hidden=false;nbsSet('未连接 · 仅本机保存')};
+$('nbsConnect').onclick=async()=>{
+ const repo=$('nbsRepo').value.trim(),token=$('nbsToken').value.trim()||(repo.toLowerCase()===REF_REPO.toLowerCase()?refToken:''),pass=$('nbsPass').value,allowPublic=$('nbsAllowPublic').checked,remember=$('nbsRemember').checked;
+ if(!window.isSecureContext||!crypto.subtle){nbsSet('加密同步需要 HTTPS 与支持 Web Crypto 的浏览器');return}
+ if(!nbsRepoOK(repo)){nbsSet('请输入你的 GitHub 仓库名（zhanggengda/仓库名）');return}
+ if(!token.startsWith('github_pat_')){nbsSet('请填写细粒度 GitHub 令牌');return}
+ if(pass.length<16||pass!==$('nbsConfirm').value){nbsSet('同步密码至少 16 字符，并且两次输入一致');return}if(allowPublic&&pass.length<24){nbsSet('公开仓库需至少 24 字符的高强度密码，建议点击生成');return}
+ if(allowPublic&&!confirm('公开仓库中的密文与版本历史可被任何人下载。请确认使用高强度随机密码，并妥善保存。继续？'))return;
+ const btn=$('nbsConnect');btn.disabled=true;let original=nbsCfg;
+ try{
+  nbsSet('正在验证仓库与密码…');const session={repo,token,allowPublic,salt:null,key:null};
+  const meta=await nbsRepo(session),branch=await nbsBranch(session,meta),file=await nbsRead(session,branch);
+  session.salt=file.envelope?nbsSalt(file.envelope):nbsRandom(16);session.key=await nbsDerive(pass,session.salt);
+  if(file.envelope)await nbsDecrypt(file.envelope,session.key,repo);
+  if(repo!==nbsCfg.repo)nbsCfg={repo,allowPublic,baseline:{},last:0};else nbsCfg={...nbsCfg,allowPublic};
+  nbsSession=session;nbsEpoch++;if(!await nbsSync(true,pass)){nbsSession=null;nbsCfg=original;nbsSaveConfig();nbsSet(nbsStatus);return}
+  $('nbsToken').value=$('nbsPass').value=$('nbsConfirm').value='';$('nbsSetup').hidden=true;
+  if(remember){try{await nbsRemember(session)}catch{nbsSet('已同步 · 但未能记住设备，下次需重新授权')}}
+  else {try{await nbsDeviceSet(null)}catch{}}
+ }catch(err){nbsSession=null;nbsCfg=original;nbsSet('连接失败 · '+err.message+'；本机笔记保留')}finally{btn.disabled=false}
+};
+window.addEventListener('online',()=>{if(nbsSession)nbsSync(false)});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&nbsSession)nbsSync(false)});
+window.addEventListener('storage',e=>{if(e.key===NOTEBOOK_KEY&&appView==='notes'&&!nbUnsaved)nbsRefreshNotebook()});
+setInterval(()=>{if(nbsSession&&document.visibilityState==='visible')nbsSync(false)},30000);
 
 $('nbNav').onclick=()=>{nbEdit=false;appGo('notes')};
 applyTheme();
@@ -1664,6 +1816,7 @@ if(!jnavCurrent()){
 const waitForCatalog=location.hash.match(/^#article-(\d{3,6})/);
 const currentlyMissing=waitForCatalog&&!articles.some(a=>a.id===waitForCatalog[1]);
 const initialRestore=jnavRestore(jnavCurrent());
+if(location.protocol==='https:')nbsRestoreDevice();
 (currentlyMissing?initialRestore:sync()).then(()=>{if(posEnabled)posSync()});
 if(location.protocol!=='file:'){refreshAppMail();setInterval(()=>sync(),300000);if(cloudEnabled)cloudSync(false);setInterval(()=>{if(document.visibilityState==='visible'&&cloudEnabled)cloudSync(false)},300000);setInterval(()=>{if(document.visibilityState==='visible')refreshAppMail()},180000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){refreshAppMail();if(cloudEnabled)cloudSync(false)}})}
 </script></body></html>
